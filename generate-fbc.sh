@@ -96,7 +96,8 @@ if [[ "$2" == "brew" ]]; then
     sed -i 's|image: registry.redhat.io/container-native-virtualization/hco-bundle-registry|image: brew.registry.redhat.io/container-native-virtualization/hco-bundle-registry|g' "${frag}"/graph.yaml
 elif [[ "$2" == "quay" ]]; then
     if [[ "$3" == "sprintly" ]]; then
-        export QUAY_REGISTRY="quay.io/openshift-virtualization/konflux-builds/v4-99/"
+        major=$(echo "${frag}" | cut -d. -f1 | tr -d 'v')
+        export QUAY_REGISTRY="quay.io/openshift-virtualization/konflux-builds/v${major}-99/"
     else
         export QUAY_REGISTRY="quay.io/openshift-virtualization/konflux-builds/${frag//./-}/"
     fi
@@ -115,7 +116,8 @@ if [[ "$2" == "brew" ]]; then
     sed -i 's|brew.registry.redhat.io/container-native-virtualization/hco-bundle-registry|registry.redhat.io/container-native-virtualization/hco-bundle-registry|g' "${frag}"/catalog/kubevirt-hyperconverged/catalog.json
 elif [[ "$2" == "quay" ]]; then
     if [[ "$3" == "sprintly" ]]; then
-        QUAY_REGISTRY="quay.io/openshift-virtualization/konflux-builds/v4-99"
+        major=$(echo "${frag}" | cut -d. -f1 | tr -d 'v')
+        QUAY_REGISTRY="quay.io/openshift-virtualization/konflux-builds/v${major}-99"
     else
         QUAY_REGISTRY="quay.io/openshift-virtualization/konflux-builds/${frag//./-}"
     fi
