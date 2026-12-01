@@ -104,7 +104,7 @@ elif [[ "$2" == "quay" ]]; then
 
     LAST_BUNDLE_INDEX=$(yq '.entries | to_entries | map(select(.value.schema == "olm.bundle")) | .[-1].key' "${frag}/graph.yaml")
     LAST_BUNDLE_IMAGE=$(yq ".entries[${LAST_BUNDLE_INDEX}].image" "${frag}/graph.yaml")
-    NEW_IMAGE=$(echo "$LAST_BUNDLE_IMAGE" | sed "s|registry.redhat.io/container-native-virtualization/|${QUAY_REGISTRY}|")
+    NEW_IMAGE="${LAST_BUNDLE_IMAGE/registry.redhat.io\/container-native-virtualization\//${QUAY_REGISTRY}}"
     yq eval -i ".entries[${LAST_BUNDLE_INDEX}].image = \"${NEW_IMAGE}\"" "${frag}/graph.yaml"
 fi
 }
@@ -131,8 +131,10 @@ validateImagesInCatalog()
   local frag=$1
   local catalog="${frag}/catalog/kubevirt-hyperconverged/catalog.json"
   local graph="${frag}/graph.yaml"
-  local names=($(grep -E '^\s+- name: kubevirt-hyperconverged-operator\.' "$graph" | sed 's/.*name: *//'))
-  local images=($(grep -E '^\s+image: ' "$graph" | sed 's/.*image: *//'))
+  local names=()
+  mapfile -t names < <(grep -E '^\s+- name: kubevirt-hyperconverged-operator\.' "$graph" | sed 's/.*name: *//')
+  local images=()
+  mapfile -t images < <(grep -E '^\s+image: ' "$graph" | sed 's/.*image: *//')
   local catalog_pairs
   catalog_pairs=$(jq -c 'select(.schema=="olm.bundle") | {name, image}' "$catalog")
   local graph_images
