@@ -257,7 +257,7 @@ case $cmd in
     fi
     setCustomRegistry "${frag}" "$3" "$4"
     sed -i -E "/# hco-bundle-registry v[0-9]+\./d" "$frag"/graph.yaml
-    grep -E "image: ([brew\.]*registry.redhat.io/container-native-virtualization|quay.io/openshift-virtualization/konflux-builds/[^/]+)/hco-bundle-registry[-rhel9]*@sha256" "$frag"/graph.yaml | while read -r line ; do
+    grep -E "image: ([brew\.]*registry.redhat.io/container-native-virtualization|quay.io/openshift-virtualization/konflux-builds/[^/]+)/hco-bundle-registry(-rhel[0-9]+)?@sha256" "$frag"/graph.yaml | while read -r line ; do
       image=${line/image: /}
       echo "Processing $image"
       # CPaaS sets the version on the url label. On konflux we just use the version label.
@@ -281,7 +281,7 @@ case $cmd in
       frag=${f#./}
       setCustomRegistry "${frag}" "$2" "$3"
       sed -i -E "/# hco-bundle-registry v[0-9]+\./d" "$frag"/graph.yaml
-      grep -E "image: ([brew\.]*registry.redhat.io/container-native-virtualization|quay.io/openshift-virtualization/konflux-builds/[^/]+)/hco-bundle-registry[-rhel9]*@sha256" "$frag"/graph.yaml | while read -r line ; do
+      grep -E "image: ([brew\.]*registry.redhat.io/container-native-virtualization|quay.io/openshift-virtualization/konflux-builds/[^/]+)/hco-bundle-registry(-rhel[0-9]+)?@sha256" "$frag"/graph.yaml | while read -r line ; do
         image=${line/image: /}
         echo "Processing $image"
 	# shellcheck disable=SC2086
