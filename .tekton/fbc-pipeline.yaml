@@ -53,6 +53,28 @@ spec:
             value: 803507d56473bdeaa98da2607049b6dcdc324f33
           - name: pathInRepo
             value: "fbc/report-fbc-build-status.yaml"
+    # VMER-2653: Datadog dual-write (tekton-tasks fbc-postrelease); Smartsheet retired in Step 10
+    - name: send-datadog-notification
+      onError: continue
+      timeout: "5m"
+      params:
+        - name: pipeline-name
+          value: "fbc-pipeline"
+        - name: pipeline-status
+          value: $(tasks.status)
+        - name: pipelinerun-name
+          value: $(context.pipelineRun.name)
+        - name: namespace
+          value: $(context.pipelineRun.namespace)
+      taskRef:
+        resolver: git
+        params:
+          - name: url
+            value: "https://github.com/openshift-cnv/tekton-tasks.git"
+          - name: revision
+            value: b9392e9cbb31fd9d9ed87296d6d92881311410a7
+          - name: pathInRepo
+            value: "datadog/send-datadog-notification.yaml"
   params:
     - description: Source Repository URL
       name: git-url
