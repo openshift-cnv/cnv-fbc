@@ -92,32 +92,36 @@ EOT
 
 setCustomRegistry()
 {
+local clean_frag="${frag#./}"
 if [[ "$2" == "brew" ]]; then
     sed -i 's|image: registry.redhat.io/container-native-virtualization/hco-bundle-registry|image: brew.registry.redhat.io/container-native-virtualization/hco-bundle-registry|g' "${frag}"/graph.yaml
 elif [[ "$2" == "quay" ]]; then
     if [[ "$3" == "sprintly" ]]; then
-        export QUAY_REGISTRY="quay.io/openshift-virtualization/konflux-builds/v4-99/"
+        major=$(echo "${clean_frag}" | cut -d. -f1 | tr -d 'v')
+        export QUAY_REGISTRY="quay.io/openshift-virtualization/konflux-builds/v${major}-99/"
     else
-        export QUAY_REGISTRY="quay.io/openshift-virtualization/konflux-builds/${frag//./-}/"
+        export QUAY_REGISTRY="quay.io/openshift-virtualization/konflux-builds/${clean_frag//./-}/"
     fi
 
     LAST_BUNDLE_INDEX=$(yq '.entries | to_entries | map(select(.value.schema == "olm.bundle")) | .[-1].key' "${frag}/graph.yaml")
     LAST_BUNDLE_IMAGE=$(yq ".entries[${LAST_BUNDLE_INDEX}].image" "${frag}/graph.yaml")
-    NEW_IMAGE=$(echo "$LAST_BUNDLE_IMAGE" | sed "s|registry.redhat.io/container-native-virtualization/|${QUAY_REGISTRY}|")
+    NEW_IMAGE="${LAST_BUNDLE_IMAGE/registry.redhat.io\/container-native-virtualization\//${QUAY_REGISTRY}}"
     yq eval -i ".entries[${LAST_BUNDLE_INDEX}].image = \"${NEW_IMAGE}\"" "${frag}/graph.yaml"
 fi
 }
 
 unsetCustomRegistry()
 {
+local clean_frag="${frag#./}"
 if [[ "$2" == "brew" ]]; then
     sed -i 's|image: brew.registry.redhat.io/container-native-virtualization/hco-bundle-registry|image: registry.redhat.io/container-native-virtualization/hco-bundle-registry|g' "${frag}"/graph.yaml
     sed -i 's|brew.registry.redhat.io/container-native-virtualization/hco-bundle-registry|registry.redhat.io/container-native-virtualization/hco-bundle-registry|g' "${frag}"/catalog/kubevirt-hyperconverged/catalog.json
 elif [[ "$2" == "quay" ]]; then
     if [[ "$3" == "sprintly" ]]; then
-        QUAY_REGISTRY="quay.io/openshift-virtualization/konflux-builds/v4-99"
+        major=$(echo "${clean_frag}" | cut -d. -f1 | tr -d 'v')
+        QUAY_REGISTRY="quay.io/openshift-virtualization/konflux-builds/v${major}-99"
     else
-        QUAY_REGISTRY="quay.io/openshift-virtualization/konflux-builds/${frag//./-}"
+        QUAY_REGISTRY="quay.io/openshift-virtualization/konflux-builds/${clean_frag//./-}"
     fi
     sed -i "s|image: $QUAY_REGISTRY/hco-bundle-registry|image: registry.redhat.io/container-native-virtualization/hco-bundle-registry|g" "${frag}"/graph.yaml
     sed -i "s|$QUAY_REGISTRY/hco-bundle-registry|registry.redhat.io/container-native-virtualization/hco-bundle-registry|g" "${frag}"/catalog/kubevirt-hyperconverged/catalog.json
@@ -129,8 +133,10 @@ validateImagesInCatalog()
   local frag=$1
   local catalog="${frag}/catalog/kubevirt-hyperconverged/catalog.json"
   local graph="${frag}/graph.yaml"
-  local names=($(grep -E '^\s+- name: kubevirt-hyperconverged-operator\.' "$graph" | sed 's/.*name: *//'))
-  local images=($(grep -E '^\s+image: ' "$graph" | sed 's/.*image: *//'))
+  local names=()
+  mapfile -t names < <(grep -E '^\s+- name: kubevirt-hyperconverged-operator\.' "$graph" | sed 's/.*name: *//')
+  local images=()
+  mapfile -t images < <(grep -E '^\s+image: ' "$graph" | sed 's/.*image: *//')
   local catalog_pairs
   catalog_pairs=$(jq -c 'select(.schema=="olm.bundle") | {name, image}' "$catalog")
   local graph_images
@@ -251,17 +257,18 @@ case $cmd in
       echo "Please specify OCP minor, eg: v4.12"
       exit 1
     fi
+    trap 'unsetCustomRegistry "${frag}" "$3" "$4"' EXIT ERR
     setCustomRegistry "${frag}" "$3" "$4"
     sed -i -E "/# hco-bundle-registry v[0-9]+\./d" "$frag"/graph.yaml
-    grep -E "image: ([brew\.]*registry.redhat.io/container-native-virtualization|quay.io/openshift-virtualization/konflux-builds/[^/]+)/hco-bundle-registry[-rhel9]*@sha256" "$frag"/graph.yaml | while read -r line ; do
+    grep -E "image: ([brew\.]*registry.redhat.io/container-native-virtualization|quay.io/openshift-virtualization/konflux-builds/[^/]+)/hco-bundle-registry(-rhel[0-9]+)?@sha256" "$frag"/graph.yaml | while read -r line ; do
       image=${line/image: /}
       echo "Processing $image"
       # CPaaS sets the version on the url label. On konflux we just use the version label.
       # shellcheck disable=SC2086
-      url=$(${SKOPEO_CMD} inspect --retry-times=5 --no-tags --format "{{.Labels.url}}" ${AUTH_FILE} docker://"$image")
+      url=$(${SKOPEO_CMD} inspect --command-timeout 60s --retry-times=5 --no-tags --format "{{.Labels.url}}" ${AUTH_FILE} docker://"$image")
       if [[ -z "$url" || "$url" == "<no value>" ]]; then
         # shellcheck disable=SC2086
-        url=$(${SKOPEO_CMD} inspect --retry-times=5 --no-tags --format "{{.Labels.version}}-{{.Labels.release}}" ${AUTH_FILE} docker://"$image")
+        url=$(${SKOPEO_CMD} inspect --command-timeout 60s --retry-times=5 --no-tags --format "{{.Labels.version}}-{{.Labels.release}}" ${AUTH_FILE} docker://"$image")
       fi
       if [[ "$url" == *"/images/"* ]]; then
         tag=${url/*\/images\/}
@@ -271,20 +278,22 @@ case $cmd in
       sed -i -E "s|^( *)(image: )$image|\1\2$image\n\1# hco-bundle-registry $tag|g" "$frag"/graph.yaml
     done
     unsetCustomRegistry "${frag}" "$3" "$4"
+    trap - EXIT ERR
   ;;
   "--comment-graph-all")
     for f in ./"v"[4-9].*; do
       frag=${f#./}
+      trap 'unsetCustomRegistry "${frag}" "$2" "$3"' EXIT ERR
       setCustomRegistry "${frag}" "$2" "$3"
       sed -i -E "/# hco-bundle-registry v[0-9]+\./d" "$frag"/graph.yaml
-      grep -E "image: ([brew\.]*registry.redhat.io/container-native-virtualization|quay.io/openshift-virtualization/konflux-builds/[^/]+)/hco-bundle-registry[-rhel9]*@sha256" "$frag"/graph.yaml | while read -r line ; do
+      grep -E "image: ([brew\.]*registry.redhat.io/container-native-virtualization|quay.io/openshift-virtualization/konflux-builds/[^/]+)/hco-bundle-registry(-rhel[0-9]+)?@sha256" "$frag"/graph.yaml | while read -r line ; do
         image=${line/image: /}
         echo "Processing $image"
 	# shellcheck disable=SC2086
-        url=$(${SKOPEO_CMD} inspect --retry-times=5 --no-tags --format "{{.Labels.url}}" ${AUTH_FILE} docker://"$image")
+        url=$(${SKOPEO_CMD} inspect --command-timeout 60s --retry-times=5 --no-tags --format "{{.Labels.url}}" ${AUTH_FILE} docker://"$image")
         if [[ -z "$url" || "$url" == "<no value>" ]]; then
           # shellcheck disable=SC2086
-          url=$(${SKOPEO_CMD} inspect --retry-times=5 --no-tags --format "{{.Labels.version}}-{{.Labels.release}}" ${AUTH_FILE} docker://"$image")
+          url=$(${SKOPEO_CMD} inspect --command-timeout 60s --retry-times=5 --no-tags --format "{{.Labels.version}}-{{.Labels.release}}" ${AUTH_FILE} docker://"$image")
         fi
         if [[ "$url" == *"/images/"* ]]; then
           tag=${url/*\/images\/}
@@ -294,6 +303,7 @@ case $cmd in
         sed -i -E "s|^( *)(image: )$image|\1\2$image\n\1# hco-bundle-registry $tag|g" "$frag"/graph.yaml
       done
       unsetCustomRegistry "${frag}" "$2" "$3"
+      trap - EXIT ERR
     done
   ;;
   *)
