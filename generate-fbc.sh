@@ -92,39 +92,48 @@ EOT
 
 setCustomRegistry()
 {
-local clean_frag="${frag#./}"
+local clean_frag="${1#./}"
+clean_frag="${clean_frag%/}"
 if [[ "$2" == "brew" ]]; then
-    sed -i 's|image: registry.redhat.io/container-native-virtualization/hco-bundle-registry|image: brew.registry.redhat.io/container-native-virtualization/hco-bundle-registry|g' "${frag}"/graph.yaml
+    sed -i 's|image: registry.redhat.io/container-native-virtualization/hco-bundle-registry|image: brew.registry.redhat.io/container-native-virtualization/hco-bundle-registry|g' "${clean_frag}"/graph.yaml
 elif [[ "$2" == "quay" ]]; then
     if [[ "$3" == "sprintly" ]]; then
-        major=$(echo "${clean_frag}" | cut -d. -f1 | tr -d 'v')
+        local major="${clean_frag#v}"
+        major="${major%%.*}"
         export QUAY_REGISTRY="quay.io/openshift-virtualization/konflux-builds/v${major}-99/"
     else
         export QUAY_REGISTRY="quay.io/openshift-virtualization/konflux-builds/${clean_frag//./-}/"
     fi
 
-    LAST_BUNDLE_INDEX=$(yq '.entries | to_entries | map(select(.value.schema == "olm.bundle")) | .[-1].key' "${frag}/graph.yaml")
-    LAST_BUNDLE_IMAGE=$(yq ".entries[${LAST_BUNDLE_INDEX}].image" "${frag}/graph.yaml")
+    LAST_BUNDLE_INDEX=$(yq '.entries | to_entries | map(select(.value.schema == "olm.bundle")) | .[-1].key' "${clean_frag}/graph.yaml")
+    LAST_BUNDLE_IMAGE=$(yq ".entries[${LAST_BUNDLE_INDEX}].image" "${clean_frag}/graph.yaml")
     NEW_IMAGE="${LAST_BUNDLE_IMAGE/registry.redhat.io\/container-native-virtualization\//${QUAY_REGISTRY}}"
-    yq eval -i ".entries[${LAST_BUNDLE_INDEX}].image = \"${NEW_IMAGE}\"" "${frag}/graph.yaml"
+    yq eval -i ".entries[${LAST_BUNDLE_INDEX}].image = \"${NEW_IMAGE}\"" "${clean_frag}/graph.yaml"
 fi
 }
 
 unsetCustomRegistry()
 {
-local clean_frag="${frag#./}"
+local clean_frag="${1#./}"
+clean_frag="${clean_frag%/}"
+local catalog="${clean_frag}/catalog/kubevirt-hyperconverged/catalog.json"
 if [[ "$2" == "brew" ]]; then
-    sed -i 's|image: brew.registry.redhat.io/container-native-virtualization/hco-bundle-registry|image: registry.redhat.io/container-native-virtualization/hco-bundle-registry|g' "${frag}"/graph.yaml
-    sed -i 's|brew.registry.redhat.io/container-native-virtualization/hco-bundle-registry|registry.redhat.io/container-native-virtualization/hco-bundle-registry|g' "${frag}"/catalog/kubevirt-hyperconverged/catalog.json
+    sed -i 's|image: brew.registry.redhat.io/container-native-virtualization/hco-bundle-registry|image: registry.redhat.io/container-native-virtualization/hco-bundle-registry|g' "${clean_frag}"/graph.yaml
+    if [[ -f "${catalog}" ]]; then
+        sed -i 's|brew.registry.redhat.io/container-native-virtualization/hco-bundle-registry|registry.redhat.io/container-native-virtualization/hco-bundle-registry|g' "${catalog}"
+    fi
 elif [[ "$2" == "quay" ]]; then
     if [[ "$3" == "sprintly" ]]; then
-        major=$(echo "${clean_frag}" | cut -d. -f1 | tr -d 'v')
+        local major="${clean_frag#v}"
+        major="${major%%.*}"
         QUAY_REGISTRY="quay.io/openshift-virtualization/konflux-builds/v${major}-99"
     else
         QUAY_REGISTRY="quay.io/openshift-virtualization/konflux-builds/${clean_frag//./-}"
     fi
-    sed -i "s|image: $QUAY_REGISTRY/hco-bundle-registry|image: registry.redhat.io/container-native-virtualization/hco-bundle-registry|g" "${frag}"/graph.yaml
-    sed -i "s|$QUAY_REGISTRY/hco-bundle-registry|registry.redhat.io/container-native-virtualization/hco-bundle-registry|g" "${frag}"/catalog/kubevirt-hyperconverged/catalog.json
+    sed -i "s|image: $QUAY_REGISTRY/hco-bundle-registry|image: registry.redhat.io/container-native-virtualization/hco-bundle-registry|g" "${clean_frag}"/graph.yaml
+    if [[ -f "${catalog}" ]]; then
+        sed -i "s|$QUAY_REGISTRY/hco-bundle-registry|registry.redhat.io/container-native-virtualization/hco-bundle-registry|g" "${catalog}"
+    fi
 fi
 }
 
@@ -231,21 +240,29 @@ case $cmd in
       exit 1
     fi
     echo "rendering catalog for ${frag}..."
-    setCustomRegistry "${frag}" "$3" "$4"
+    reg_type="${3:-}"
+    reg_mode="${4:-}"
+    trap 'unsetCustomRegistry "${frag}" "${reg_type}" "${reg_mode}"' EXIT
+    setCustomRegistry "${frag}" "${reg_type}" "${reg_mode}"
 # shellcheck disable=SC2086,SC2046
     opm alpha render-template basic $(opm_alpha_params "${frag}") "${frag}"/graph.yaml > "${frag}"/catalog/kubevirt-hyperconverged/catalog.json
-    unsetCustomRegistry "${frag}" "$3" "$4"
+    unsetCustomRegistry "${frag}" "${reg_type}" "${reg_mode}"
+    trap - EXIT
     validateImagesInCatalog "${frag}"
     echo "rendered catalog for ${frag}."
   ;;
   "--render-all")
+    reg_type="${2:-}"
+    reg_mode="" # sprintly is not supported by --render-all
     for f in ./"v"[4-9].*; do
       frag=${f#./}
       echo "rendering catalog for ${frag}..."
-      setCustomRegistry "${frag}" "$2"
+      trap 'unsetCustomRegistry "${frag}" "${reg_type}" "${reg_mode}"' EXIT
+      setCustomRegistry "${frag}" "${reg_type}" "${reg_mode}"
 # shellcheck disable=SC2086,SC2046
       opm alpha render-template basic $(opm_alpha_params "${frag}") "${frag}"/graph.yaml > "${frag}"/catalog/kubevirt-hyperconverged/catalog.json
-      unsetCustomRegistry "${frag}" "$2"
+      unsetCustomRegistry "${frag}" "${reg_type}" "${reg_mode}"
+      trap - EXIT
       validateImagesInCatalog "${frag}"
       echo "rendered catalog for ${frag}."
     done
@@ -257,8 +274,10 @@ case $cmd in
       echo "Please specify OCP minor, eg: v4.12"
       exit 1
     fi
-    trap 'unsetCustomRegistry "${frag}" "$3" "$4"' EXIT ERR
-    setCustomRegistry "${frag}" "$3" "$4"
+    reg_type="${3:-}"
+    reg_mode="${4:-}"
+    trap 'unsetCustomRegistry "${frag}" "${reg_type}" "${reg_mode}"' EXIT
+    setCustomRegistry "${frag}" "${reg_type}" "${reg_mode}"
     sed -i -E "/# hco-bundle-registry v[0-9]+\./d" "$frag"/graph.yaml
     grep -E "image: ([brew\.]*registry.redhat.io/container-native-virtualization|quay.io/openshift-virtualization/konflux-builds/[^/]+)/hco-bundle-registry(-rhel[0-9]+)?@sha256" "$frag"/graph.yaml | while read -r line ; do
       image=${line/image: /}
@@ -277,14 +296,16 @@ case $cmd in
       fi
       sed -i -E "s|^( *)(image: )$image|\1\2$image\n\1# hco-bundle-registry $tag|g" "$frag"/graph.yaml
     done
-    unsetCustomRegistry "${frag}" "$3" "$4"
-    trap - EXIT ERR
+    unsetCustomRegistry "${frag}" "${reg_type}" "${reg_mode}"
+    trap - EXIT
   ;;
   "--comment-graph-all")
+    reg_type="${2:-}"
+    reg_mode="${3:-}"
     for f in ./"v"[4-9].*; do
       frag=${f#./}
-      trap 'unsetCustomRegistry "${frag}" "$2" "$3"' EXIT ERR
-      setCustomRegistry "${frag}" "$2" "$3"
+      trap 'unsetCustomRegistry "${frag}" "${reg_type}" "${reg_mode}"' EXIT
+      setCustomRegistry "${frag}" "${reg_type}" "${reg_mode}"
       sed -i -E "/# hco-bundle-registry v[0-9]+\./d" "$frag"/graph.yaml
       grep -E "image: ([brew\.]*registry.redhat.io/container-native-virtualization|quay.io/openshift-virtualization/konflux-builds/[^/]+)/hco-bundle-registry(-rhel[0-9]+)?@sha256" "$frag"/graph.yaml | while read -r line ; do
         image=${line/image: /}
@@ -302,8 +323,8 @@ case $cmd in
         fi
         sed -i -E "s|^( *)(image: )$image|\1\2$image\n\1# hco-bundle-registry $tag|g" "$frag"/graph.yaml
       done
-      unsetCustomRegistry "${frag}" "$2" "$3"
-      trap - EXIT ERR
+      unsetCustomRegistry "${frag}" "${reg_type}" "${reg_mode}"
+      trap - EXIT
     done
   ;;
   *)
