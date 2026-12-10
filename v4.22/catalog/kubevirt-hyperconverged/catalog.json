@@ -102,17 +102,11 @@
             "name": "kubevirt-hyperconverged-operator.v4.22.18",
             "replaces": "kubevirt-hyperconverged-operator.v4.22.17",
             "skipRange": ">=4.22.0 <4.22.18"
-        }
-    ]
-}
-{
-    "schema": "olm.channel",
-    "name": "dev-preview",
-    "package": "kubevirt-hyperconverged",
-    "entries": [
+        },
         {
-            "name": "kubevirt-hyperconverged-operator.v4.99.0-0.1796899148",
-            "skipRange": "<4.99.0-0.1796899148"
+            "name": "kubevirt-hyperconverged-operator.v4.22.19",
+            "replaces": "kubevirt-hyperconverged-operator.v4.22.18",
+            "skipRange": ">=4.22.0 <4.22.19"
         }
     ]
 }
@@ -29018,6 +29012,622 @@
 }
 {
     "schema": "olm.bundle",
+    "name": "kubevirt-hyperconverged-operator.v4.22.19",
+    "package": "kubevirt-hyperconverged",
+    "image": "registry.redhat.io/container-native-virtualization/hco-bundle-registry-rhel9@sha256:c85ef43561c65d8cef8da11d73739d09f18896bd566c2519590b90ee65e71a91",
+    "properties": [
+        {
+            "type": "olm.gvk",
+            "value": {
+                "group": "aaq.kubevirt.io",
+                "kind": "AAQ",
+                "version": "v1alpha1"
+            }
+        },
+        {
+            "type": "olm.gvk",
+            "value": {
+                "group": "cdi.kubevirt.io",
+                "kind": "CDI",
+                "version": "v1alpha1"
+            }
+        },
+        {
+            "type": "olm.gvk",
+            "value": {
+                "group": "cdi.kubevirt.io",
+                "kind": "CDI",
+                "version": "v1beta1"
+            }
+        },
+        {
+            "type": "olm.gvk",
+            "value": {
+                "group": "hco.kubevirt.io",
+                "kind": "HyperConverged",
+                "version": "v1"
+            }
+        },
+        {
+            "type": "olm.gvk",
+            "value": {
+                "group": "hco.kubevirt.io",
+                "kind": "HyperConverged",
+                "version": "v1beta1"
+            }
+        },
+        {
+            "type": "olm.gvk",
+            "value": {
+                "group": "hostpathprovisioner.kubevirt.io",
+                "kind": "HostPathProvisioner",
+                "version": "v1beta1"
+            }
+        },
+        {
+            "type": "olm.gvk",
+            "value": {
+                "group": "kubevirt.io",
+                "kind": "KubeVirt",
+                "version": "v1"
+            }
+        },
+        {
+            "type": "olm.gvk",
+            "value": {
+                "group": "kubevirt.io",
+                "kind": "KubeVirt",
+                "version": "v1alpha3"
+            }
+        },
+        {
+            "type": "olm.gvk",
+            "value": {
+                "group": "migrations.kubevirt.io",
+                "kind": "MigController",
+                "version": "v1alpha1"
+            }
+        },
+        {
+            "type": "olm.gvk",
+            "value": {
+                "group": "networkaddonsoperator.network.kubevirt.io",
+                "kind": "NetworkAddonsConfig",
+                "version": "v1"
+            }
+        },
+        {
+            "type": "olm.gvk",
+            "value": {
+                "group": "networkaddonsoperator.network.kubevirt.io",
+                "kind": "NetworkAddonsConfig",
+                "version": "v1alpha1"
+            }
+        },
+        {
+            "type": "olm.gvk",
+            "value": {
+                "group": "ssp.kubevirt.io",
+                "kind": "SSP",
+                "version": "v1beta2"
+            }
+        },
+        {
+            "type": "olm.gvk",
+            "value": {
+                "group": "ssp.kubevirt.io",
+                "kind": "SSP",
+                "version": "v1beta3"
+            }
+        },
+        {
+            "type": "olm.package",
+            "value": {
+                "packageName": "kubevirt-hyperconverged",
+                "version": "4.22.19"
+            }
+        },
+        {
+            "type": "olm.csv.metadata",
+            "value": {
+                "annotations": {
+                    "alm-examples": "[{\"apiVersion\":\"hco.kubevirt.io/v1beta1\",\"kind\":\"HyperConverged\",\"metadata\":{\"annotations\":{\"deployOVS\":\"false\"},\"name\":\"kubevirt-hyperconverged\",\"namespace\":\"openshift-cnv\"},\"spec\":{}},{\"apiVersion\":\"networkaddonsoperator.network.kubevirt.io/v1\",\"kind\":\"NetworkAddonsConfig\",\"metadata\":{\"name\":\"cluster\"},\"spec\":{\"imagePullPolicy\":\"IfNotPresent\",\"kubeMacPool\":{\"rangeEnd\":\"FD:FF:FF:FF:FF:FF\",\"rangeStart\":\"02:00:00:00:00:00\"},\"linuxBridge\":{},\"macvtap\":{},\"multus\":{},\"ovs\":{}}},{\"apiVersion\":\"kubevirt.io/v1\",\"kind\":\"KubeVirt\",\"metadata\":{\"name\":\"kubevirt\",\"namespace\":\"kubevirt\"},\"spec\":{\"imagePullPolicy\":\"Always\"}},{\"apiVersion\":\"ssp.kubevirt.io/v1beta2\",\"kind\":\"SSP\",\"metadata\":{\"name\":\"ssp-sample\",\"namespace\":\"kubevirt\"},\"spec\":{\"commonTemplates\":{\"namespace\":\"kubevirt\"},\"featureGates\":{\"deployVmConsoleProxy\":true},\"templateValidator\":{\"replicas\":2}}},{\"apiVersion\":\"ssp.kubevirt.io/v1beta3\",\"kind\":\"SSP\",\"metadata\":{\"name\":\"ssp-sample\",\"namespace\":\"kubevirt\"},\"spec\":{\"commonTemplates\":{\"namespace\":\"kubevirt\"},\"templateValidator\":{\"replicas\":2}}},{\"apiVersion\":\"cdi.kubevirt.io/v1beta1\",\"kind\":\"CDI\",\"metadata\":{\"name\":\"cdi\",\"namespace\":\"cdi\"},\"spec\":{\"imagePullPolicy\":\"IfNotPresent\"}},{\"apiVersion\":\"hostpathprovisioner.kubevirt.io/v1beta1\",\"kind\":\"HostPathProvisioner\",\"metadata\":{\"name\":\"hostpath-provisioner\"},\"spec\":{\"imagePullPolicy\":\"IfNotPresent\",\"storagePools\":[{\"name\":\"local\",\"path\":\"/var/hpvolumes\",\"pvcTemplate\":{\"accessModes\":[\"ReadWriteOnce\"],\"resources\":{\"requests\":{\"storage\":\"50Gi\"}}}}],\"workload\":{\"nodeSelector\":{\"kubernetes.io/os\":\"linux\"}}}},{\"apiVersion\":\"aaq.kubevirt.io/v1alpha1\",\"kind\":\"AAQ\",\"metadata\":{\"name\":\"aaq\",\"namespace\":\"aaq\"},\"spec\":{\"imagePullPolicy\":\"IfNotPresent\"}},{\"apiVersion\":\"migrations.kubevirt.io/v1alpha1\",\"kind\":\"MigController\",\"metadata\":{\"name\":\"migcontroller\"},\"spec\":{\"imagePullPolicy\":\"IfNotPresent\"}}]",
+                    "capabilities": "Deep Insights",
+                    "categories": "OpenShift Optional",
+                    "certified": "true",
+                    "console.openshift.io/disable-operand-delete": "true",
+                    "containerImage": "registry.redhat.io/container-native-virtualization/hyperconverged-cluster-operator-rhel9@sha256:fa9e1ab5e26cc31ca549f14f623c671b0b737425b5e1859395e9e07d1e2445b0",
+                    "createdAt": "2026-12-10 08:59:37",
+                    "description": "Creates and maintains an OpenShift Virtualization Deployment",
+                    "features.operators.openshift.io/cnf": "false",
+                    "features.operators.openshift.io/cni": "true",
+                    "features.operators.openshift.io/csi": "true",
+                    "features.operators.openshift.io/disconnected": "true",
+                    "features.operators.openshift.io/fips-compliant": "true",
+                    "features.operators.openshift.io/proxy-aware": "true",
+                    "features.operators.openshift.io/tls-profiles": "true",
+                    "features.operators.openshift.io/token-auth-aws": "false",
+                    "features.operators.openshift.io/token-auth-azure": "false",
+                    "features.operators.openshift.io/token-auth-gcp": "false",
+                    "openshift.io/required-scc": "restricted-v2",
+                    "operatorframework.io/initialization-resource": "{\"apiVersion\":\"hco.kubevirt.io/v1beta1\",\"kind\":\"HyperConverged\",\"metadata\":{\"annotations\":{\"deployOVS\":\"false\"},\"name\":\"kubevirt-hyperconverged\",\"namespace\":\"openshift-cnv\"},\"spec\":{}}",
+                    "operatorframework.io/suggested-namespace": "openshift-cnv",
+                    "operators.openshift.io/infrastructure-features": "[\"disconnected\",\"proxy-aware\",\"fips\",\"sno\"]",
+                    "operators.openshift.io/must-gather-image": "registry.redhat.io/container-native-virtualization/cnv-must-gather-rhel9@sha256:ead4d8d1c71a94753dadc0ea1a5a255db849b21b07c7fd861455ce21bc5385c3",
+                    "operators.openshift.io/valid-subscription": "[\"OpenShift Kubernetes Engine\", \"OpenShift Container Platform\", \"OpenShift Platform Plus\"]",
+                    "operators.operatorframework.io/internal-objects": "[\"networkaddonsconfigs.networkaddonsoperator.network.kubevirt.io\",\"kubevirts.kubevirt.io\",\"ssps.ssp.kubevirt.io\",\"ssps.ssp.kubevirt.io\",\"cdis.cdi.kubevirt.io\",\"aaqs.aaq.kubevirt.io\",\"migcontrollers.migrations.kubevirt.io\"]",
+                    "repository": "https://github.com/kubevirt/hyperconverged-cluster-operator",
+                    "support": "Red Hat",
+                    "test-images-nvrs": "cdi-func-test-bad-webserver@sha256:308108577c6d42940b075d8393f68fbb32d90e4d33059e6f384c85c5fd407f4e,cdi-func-test-imageio@sha256:4cd5bd1b6bffc149a21f7337156a6313d46c42fb535c78674d08620cb5ba19aa,cirros-container-disk-demo-test-rhel9@sha256:ca84c8bdd3259ffbd1ff7cf0cd411fbc9fb825af26335422d266d31441827722,alpine-with-test-tooling-container-disk@sha256:025aa8e13e614ef0a1f65cadeb8fa28efab2db68115927228aec5c5147db7bd5,alpine-container-disk-demo-test-rhel9@sha256:ab6c64bf5098f48bd4f12124d7b91cab131b3a28eceb0a027d869bf300eb2f57,kubevirt-test-helpers-rhel9@sha256:50461dbfc21be8c45d28e81e2b5f9e21469dd7af38d45a61c9b1d6f19c123032,kubevirt-test-utility@sha256:c8b1af4819cb96014722991fd5456d195be295536d441638b88d28dee80b460c,vm-killer-test-rhel9@sha256:04cdd4025cbf5e7a0aa671fd7bca97360441e90cfd0f1bc969944f44407f98a9,cdi-func-test-registry@sha256:1f29eeb5d7d4abf51b831b964baf20e49f735ae6fef9d71c197a12148020165a,cdi-func-test-cirros-qcow2@sha256:ac4ce8d9182dd2c5b0d8baca41d4923f0b64216d442470169716d4f8a73ead2d,kubevirt-ssp-operator-test-rhel9@sha256:76f728b7d81ccfad8b7d0bb17973efb713e19add158b40a84b0f9b689b28f08a,kubevirt-tekton-tasks-test-rhel9@sha256:f2f56da59982d79704b1c5e81ac35891d8e424894c29cb1ec164273bf48915ed,kubevirt-common-instancetypes-test-rhel9@sha256:6dc3e8c4f05c44a83b3111ea72d329e56772290f6848eaee69d2c09c487bf65d,cdi-func-test-registry-init@sha256:8b8c3185307e5ad7ca775a25300d7993fc39be0ab1e2a23fd52df305be6be598,example-disk-mutation-hook-sidecar-test-rhel9@sha256:4e25d2b775820212f19caf99aea649c7b45795ec0311525a29c498ea3271594d,example-cloudinit-hook-sidecar-test-rhel9@sha256:a169557e9a9dcf767735ef41edee4442d3ca1877c1e713c1535ff9f2eab5f3b5,cdi-func-test-file-host-http@sha256:976e31fc0651409d87a0b8c87986d970aaf141f8966a60481e0ae302c66d7ba7,vddk-test@sha256:c59e142aaa5235ab44fff3fc35d5a2d3b748890e5f58b8ef51aee584a4e6f526,virtio-container-disk-test-rhel9@sha256:5a9ddb5f4082df23568903e8228754f02dc86e351efbaf1cc08c834999c6f954,cdi-func-test-registry-populate@sha256:8edd328320c4b60cf4a397d6c5a8dbc75d0d8b59554f584f1ce9f3d34a197cee,winrmcli-test-rhel9@sha256:2faf8bb5c5eb4aabdf222ebb15ccaa71b31df46c84e8aa7040250bad0f54789e,cdi-test-utility-rhel9@sha256:0483e50c0775a186534102f35549d620a3d7ef15eb193cba2cbe50219e00dc10,cirros-custom-container-disk-demo-test-rhel9@sha256:8dc8f1c9417b086b0c050fa2403588ad10e2099de9aad1d7ce7620e834029f0e,alpine-with-test-tooling-container-disk-rhel9@sha256:b7f669d84b961b5eb4bf8edbc4b9717953d50ca0d8357412b85dbb5dcaf0f2b6,cdi-func-test-file-host-init@sha256:c80b32d2e152626c0e752cace9b1b5aca25daad94086e9e15c13519d08c29519,disks-images-provider-test-rhel9@sha256:eda3fc33676a1fbc38be6bacf326265719132e6e84cd03c610d9c349953db961,cdi-func-test-sample-populator@sha256:ca6f0ab377f94a8cca2e08eb74e7a8619b2a7cc2bea53ff2969daed0ce385fde,virt-template-test-rhel9@sha256:313e9c26e0d3452ade8001fa20d153c060cf09ae0e3b0487fee7f3d71e29fff1,fedora-with-test-tooling-container-disk@sha256:ecceed4c2f815fffe5e4d1e123ab474754bd9729ee156e7104e52735ecdf236a,cdi-func-test-proxy@sha256:6c214292c821ae701fbc2f4743e060c17bacbcdb4234141e2100f3ab6f7b87ea,fedora-realtime-container-disk-test-rhel9@sha256:07f317b32a64203fa128f24af179e858d17b25a7845799a19a176e4af24a7cbe,hyperconverged-cluster-operator-test-rhel9@sha256:39353292f92b1dfc528b9db9ccc0bf9229e2bb87c18f5e9f6cac19c2b67e736b,fedora-with-test-tooling-container-disk-rhel9@sha256:1e1133e12ef25bf1c40dc2586ed8e19615ec373ad56e9fb3f4cc942a695c62bd,kubevirt-test-helpers@sha256:0d724d7350368d35b8ff1d90e79acc124e7591a32b92b9b3aa2ef923d8b3b933,cdi-func-test-tinycore@sha256:b115f98e321b5bd6fe7ee04aec2bd8bc65ba757b4e763747a5b30e580082a68f,example-hook-sidecar-test-rhel9@sha256:f02184f88f9e934f925c5b47f74d63379f8e268466d9ce9a9642e851cfc5c3be,alpine-ext-kernel-boot-demo-test-rhel9@sha256:3d1652e3a4e07975f5ffe9fb0fd68f7f5eb660500e767d5a526976ecebe20415"
+                },
+                "apiServiceDefinitions": {},
+                "crdDescriptions": {
+                    "owned": [
+                        {
+                            "name": "hyperconvergeds.hco.kubevirt.io",
+                            "version": "v1beta1",
+                            "kind": "HyperConverged",
+                            "displayName": "OpenShift Virtualization Deployment",
+                            "description": "Represents the deployment of OpenShift Virtualization",
+                            "specDescriptors": [
+                                {
+                                    "path": "infra.nodePlacement.affinity.nodeAffinity",
+                                    "displayName": "Infra components node affinity",
+                                    "description": "nodeAffinity describes node affinity scheduling rules for the infra pods.",
+                                    "x-descriptors": [
+                                        "urn:alm:descriptor:com.tectonic.ui:nodeAffinity"
+                                    ]
+                                },
+                                {
+                                    "path": "infra.nodePlacement.affinity.podAffinity",
+                                    "displayName": "Infra components pod affinity",
+                                    "description": "podAffinity describes pod affinity scheduling rules for the infra pods.",
+                                    "x-descriptors": [
+                                        "urn:alm:descriptor:com.tectonic.ui:podAffinity"
+                                    ]
+                                },
+                                {
+                                    "path": "infra.nodePlacement.affinity.podAntiAffinity",
+                                    "displayName": "Infra components pod anti-affinity",
+                                    "description": "podAntiAffinity describes pod anti affinity scheduling rules for the infra pods.",
+                                    "x-descriptors": [
+                                        "urn:alm:descriptor:com.tectonic.ui:podAntiAffinity"
+                                    ]
+                                },
+                                {
+                                    "path": "workloads.nodePlacement.affinity.nodeAffinity",
+                                    "displayName": "Workloads components node affinity",
+                                    "description": "nodeAffinity describes node affinity scheduling rules for the workloads pods.",
+                                    "x-descriptors": [
+                                        "urn:alm:descriptor:com.tectonic.ui:nodeAffinity"
+                                    ]
+                                },
+                                {
+                                    "path": "workloads.nodePlacement.affinity.podAffinity",
+                                    "displayName": "Workloads components pod affinity",
+                                    "description": "podAffinity describes pod affinity scheduling rules for the workloads pods.",
+                                    "x-descriptors": [
+                                        "urn:alm:descriptor:com.tectonic.ui:podAffinity"
+                                    ]
+                                },
+                                {
+                                    "path": "workloads.nodePlacement.affinity.podAntiAffinity",
+                                    "displayName": "Workloads components pod anti-affinity",
+                                    "description": "podAntiAffinity describes pod anti affinity scheduling rules for the workloads pods.",
+                                    "x-descriptors": [
+                                        "urn:alm:descriptor:com.tectonic.ui:podAntiAffinity"
+                                    ]
+                                },
+                                {
+                                    "path": "version",
+                                    "displayName": "HIDDEN FIELDS - operator version",
+                                    "description": "HIDDEN FIELDS - operator version.",
+                                    "x-descriptors": [
+                                        "urn:alm:descriptor:com.tectonic.ui:hidden"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "name": "networkaddonsconfigs.networkaddonsoperator.network.kubevirt.io",
+                            "version": "v1",
+                            "kind": "NetworkAddonsConfig",
+                            "displayName": "Cluster Network Addons",
+                            "description": "Cluster Network Addons"
+                        },
+                        {
+                            "name": "kubevirts.kubevirt.io",
+                            "version": "v1",
+                            "kind": "KubeVirt",
+                            "displayName": "KubeVirt deployment",
+                            "description": "Represents a KubeVirt deployment"
+                        },
+                        {
+                            "name": "ssps.ssp.kubevirt.io",
+                            "version": "v1beta2",
+                            "kind": "SSP",
+                            "displayName": "SSP",
+                            "description": "SSP is the Schema for the ssps API"
+                        },
+                        {
+                            "name": "ssps.ssp.kubevirt.io",
+                            "version": "v1beta3",
+                            "kind": "SSP"
+                        },
+                        {
+                            "name": "cdis.cdi.kubevirt.io",
+                            "version": "v1beta1",
+                            "kind": "CDI",
+                            "displayName": "CDI deployment",
+                            "description": "Represents a CDI deployment"
+                        },
+                        {
+                            "name": "hostpathprovisioners.hostpathprovisioner.kubevirt.io",
+                            "version": "v1beta1",
+                            "kind": "HostPathProvisioner",
+                            "displayName": "HostPathProvisioner Deployment",
+                            "description": "Represents the deployment of HostPathProvisioner"
+                        },
+                        {
+                            "name": "aaqs.aaq.kubevirt.io",
+                            "version": "v1alpha1",
+                            "kind": "AAQ",
+                            "displayName": "AAQ deployment",
+                            "description": "Represents a AAQ deployment"
+                        },
+                        {
+                            "name": "migcontrollers.migrations.kubevirt.io",
+                            "version": "v1alpha1",
+                            "kind": "MigController",
+                            "displayName": "KubeVirt Migration Controller deployment",
+                            "description": "Represents a kubevirt migration controller deployment"
+                        }
+                    ]
+                },
+                "description": "# Requirements\nYour cluster must be installed on bare metal infrastructure with Red Hat Enterprise Linux CoreOS workers.\n\n# Details\n**OpenShift Virtualization** extends Red Hat OpenShift Container Platform, allowing you to host and manage virtualized workloads on the same platform as container-based workloads. From the OpenShift Container Platform web console, you can import a VMware virtual machine from vSphere, create new or clone existing VMs, perform live migrations between nodes, and more. You can use OpenShift Virtualization to manage both Linux and Windows VMs.\n\nThe technology behind OpenShift Virtualization is developed in the [KubeVirt](https://kubevirt.io) open source community. The KubeVirt project extends [Kubernetes](https://kubernetes.io) by adding additional virtualization resource types through [Custom Resource Definitions](https://kubernetes.io/docs/tasks/access-kubernetes-api/extend-api-custom-resource-definitions/) (CRDs). Administrators can use Custom Resource Definitions to manage `VirtualMachine` resources alongside all other resources that Kubernetes provides.",
+                "displayName": "OpenShift Virtualization",
+                "installModes": [
+                    {
+                        "type": "OwnNamespace",
+                        "supported": true
+                    },
+                    {
+                        "type": "SingleNamespace",
+                        "supported": true
+                    },
+                    {
+                        "type": "MultiNamespace",
+                        "supported": false
+                    },
+                    {
+                        "type": "AllNamespaces",
+                        "supported": false
+                    }
+                ],
+                "keywords": [
+                    "KubeVirt",
+                    "Virtualization",
+                    "VM",
+                    "CNV",
+                    "Container-native virtualization",
+                    "Container native virtualization",
+                    "Virt",
+                    "Virtual"
+                ],
+                "labels": {
+                    "operatorframework.io/arch.amd64": "supported",
+                    "operatorframework.io/arch.arm64": "supported",
+                    "operatorframework.io/arch.s390x": "supported",
+                    "operatorframework.io/os.linux": "supported"
+                },
+                "links": [
+                    {
+                        "name": "Source Code",
+                        "url": "https://github.com/kubevirt"
+                    },
+                    {
+                        "name": "OpenShift Virtualization",
+                        "url": "https://www.openshift.com/learn/topics/virtualization/"
+                    },
+                    {
+                        "name": "KubeVirt Project",
+                        "url": "https://kubevirt.io"
+                    }
+                ],
+                "maintainers": [
+                    {
+                        "name": "Red Hat Support",
+                        "email": "support@redhat.com"
+                    }
+                ],
+                "maturity": "alpha",
+                "provider": {
+                    "name": "Red Hat"
+                }
+            }
+        }
+    ],
+    "relatedImages": [
+        {
+            "name": "",
+            "image": "registry.redhat.io/container-native-virtualization/hco-bundle-registry-rhel9@sha256:c85ef43561c65d8cef8da11d73739d09f18896bd566c2519590b90ee65e71a91"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/aaq-controller-rhel9@sha256:77e6b1f5f57ad5d2c60ee0fb844bdee64251beb2c47a651a3598dfb5aa522973",
+            "image": "registry.redhat.io/container-native-virtualization/aaq-controller-rhel9@sha256:77e6b1f5f57ad5d2c60ee0fb844bdee64251beb2c47a651a3598dfb5aa522973"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/aaq-operator-rhel9@sha256:7cfceb9a1bd362a2491cca79bcfef6724b1b747ba00a4ea87e1bb167de34243b",
+            "image": "registry.redhat.io/container-native-virtualization/aaq-operator-rhel9@sha256:7cfceb9a1bd362a2491cca79bcfef6724b1b747ba00a4ea87e1bb167de34243b"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/aaq-server-rhel9@sha256:3537ecadf88051e3ee2ae5feff7042da239accc99f57192b72c116793d4c5484",
+            "image": "registry.redhat.io/container-native-virtualization/aaq-server-rhel9@sha256:3537ecadf88051e3ee2ae5feff7042da239accc99f57192b72c116793d4c5484"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/bridge-marker-rhel9@sha256:aca96b6efe0cd972ed2e5cdb89f39280c5a1386c72e4bda548c050178235e9c2",
+            "image": "registry.redhat.io/container-native-virtualization/bridge-marker-rhel9@sha256:aca96b6efe0cd972ed2e5cdb89f39280c5a1386c72e4bda548c050178235e9c2"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/cluster-network-addons-operator-rhel9@sha256:bb37dec860d53eb38988b64aea7ddc471e3525de569e6388a94398d5fb1a0329",
+            "image": "registry.redhat.io/container-native-virtualization/cluster-network-addons-operator-rhel9@sha256:bb37dec860d53eb38988b64aea7ddc471e3525de569e6388a94398d5fb1a0329"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/cnv-containernetworking-plugins-rhel9@sha256:756701ad75f6941afc2b22baf3fabaeda43aea4a1d272c6a4c52d3161cc7dbc6",
+            "image": "registry.redhat.io/container-native-virtualization/cnv-containernetworking-plugins-rhel9@sha256:756701ad75f6941afc2b22baf3fabaeda43aea4a1d272c6a4c52d3161cc7dbc6"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/cnv-must-gather-rhel9@sha256:ead4d8d1c71a94753dadc0ea1a5a255db849b21b07c7fd861455ce21bc5385c3",
+            "image": "registry.redhat.io/container-native-virtualization/cnv-must-gather-rhel9@sha256:ead4d8d1c71a94753dadc0ea1a5a255db849b21b07c7fd861455ce21bc5385c3"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/hostpath-csi-driver-rhel9@sha256:41da2b0ca1fac00be069e9f93adf719c5125d93f28bf2142671b338a4941a6b6",
+            "image": "registry.redhat.io/container-native-virtualization/hostpath-csi-driver-rhel9@sha256:41da2b0ca1fac00be069e9f93adf719c5125d93f28bf2142671b338a4941a6b6"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/hostpath-provisioner-operator-rhel9@sha256:210aa224e1693aa476e4160322128fc7ae4e3e6a512f327066e95ca503844a11",
+            "image": "registry.redhat.io/container-native-virtualization/hostpath-provisioner-operator-rhel9@sha256:210aa224e1693aa476e4160322128fc7ae4e3e6a512f327066e95ca503844a11"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/hostpath-provisioner-rhel9@sha256:7c3b1898326eb74188abca5f5244c5ca9b1e6f217e18b69ab01f4214f7efac2a",
+            "image": "registry.redhat.io/container-native-virtualization/hostpath-provisioner-rhel9@sha256:7c3b1898326eb74188abca5f5244c5ca9b1e6f217e18b69ab01f4214f7efac2a"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/hyperconverged-cluster-operator-rhel9@sha256:fa9e1ab5e26cc31ca549f14f623c671b0b737425b5e1859395e9e07d1e2445b0",
+            "image": "registry.redhat.io/container-native-virtualization/hyperconverged-cluster-operator-rhel9@sha256:fa9e1ab5e26cc31ca549f14f623c671b0b737425b5e1859395e9e07d1e2445b0"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/hyperconverged-cluster-webhook-rhel9@sha256:0bab354eb7baf07102226dccb7b7a6accbd2bdaee876a0dcff0fbefbc13665f5",
+            "image": "registry.redhat.io/container-native-virtualization/hyperconverged-cluster-webhook-rhel9@sha256:0bab354eb7baf07102226dccb7b7a6accbd2bdaee876a0dcff0fbefbc13665f5"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/iommufd-device-plugin-rhel9@sha256:cf8e9f3aa451812cb39101b84b9abd3406d6ab608a6d38023f0d585cda364f3f",
+            "image": "registry.redhat.io/container-native-virtualization/iommufd-device-plugin-rhel9@sha256:cf8e9f3aa451812cb39101b84b9abd3406d6ab608a6d38023f0d585cda364f3f"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/kubemacpool-rhel9@sha256:9a33889aacf3c73abc365038aeece2c94c4529911b5b8be183a57bf81f008d81",
+            "image": "registry.redhat.io/container-native-virtualization/kubemacpool-rhel9@sha256:9a33889aacf3c73abc365038aeece2c94c4529911b5b8be183a57bf81f008d81"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/kubesecondarydns-rhel9@sha256:162d1792dc9c8492382bdb8e411768a5b68b67de1b13c7dc7012d08a75f6cdb3",
+            "image": "registry.redhat.io/container-native-virtualization/kubesecondarydns-rhel9@sha256:162d1792dc9c8492382bdb8e411768a5b68b67de1b13c7dc7012d08a75f6cdb3"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/kubevirt-aie-webhook-rhel9@sha256:7487eb26ae3ab9879ee2403c8e1c0ed7d66b26dc75289579da85564e9267e582",
+            "image": "registry.redhat.io/container-native-virtualization/kubevirt-aie-webhook-rhel9@sha256:7487eb26ae3ab9879ee2403c8e1c0ed7d66b26dc75289579da85564e9267e582"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/kubevirt-api-lifecycle-automation-rhel9@sha256:61be3cdbc27f296ebb35be12e8f4b2eb83cae81edc40583e8c2c524a9a16f304",
+            "image": "registry.redhat.io/container-native-virtualization/kubevirt-api-lifecycle-automation-rhel9@sha256:61be3cdbc27f296ebb35be12e8f4b2eb83cae81edc40583e8c2c524a9a16f304"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/kubevirt-apiserver-proxy-rhel9@sha256:72a2297f6b0c3cce179bbf44b773ca196ce1c8e258f4ef62cfb06e2580efbd30",
+            "image": "registry.redhat.io/container-native-virtualization/kubevirt-apiserver-proxy-rhel9@sha256:72a2297f6b0c3cce179bbf44b773ca196ce1c8e258f4ef62cfb06e2580efbd30"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/kubevirt-common-instancetypes-rhel9@sha256:74c7d6bc45bbf5e4c9dd698c38332fe44ae42ec9cc8233790313edb4e963e1a5",
+            "image": "registry.redhat.io/container-native-virtualization/kubevirt-common-instancetypes-rhel9@sha256:74c7d6bc45bbf5e4c9dd698c38332fe44ae42ec9cc8233790313edb4e963e1a5"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/kubevirt-console-plugin-rhel9@sha256:2f8fd502dfbbb2a40eadd9aea2dcb27af8242a59bc171e2ecbca2524bb5263a5",
+            "image": "registry.redhat.io/container-native-virtualization/kubevirt-console-plugin-rhel9@sha256:2f8fd502dfbbb2a40eadd9aea2dcb27af8242a59bc171e2ecbca2524bb5263a5"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/kubevirt-ipam-controller-rhel9@sha256:cff6d9862b83afcaa44a8b9df546c2f7dcad5b0ea25a047180a8cd51288ff801",
+            "image": "registry.redhat.io/container-native-virtualization/kubevirt-ipam-controller-rhel9@sha256:cff6d9862b83afcaa44a8b9df546c2f7dcad5b0ea25a047180a8cd51288ff801"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/kubevirt-metrics-exporter-rhel9@sha256:c9d518c1e9fa8e4a5d0eab510386e52b4efd174cb5af619c2097a9a6bf2c6586",
+            "image": "registry.redhat.io/container-native-virtualization/kubevirt-metrics-exporter-rhel9@sha256:c9d518c1e9fa8e4a5d0eab510386e52b4efd174cb5af619c2097a9a6bf2c6586"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/kubevirt-ssp-operator-rhel9@sha256:925f84023ac89958033a485587ea26647af12cec0f85dabeede0d29dc5bbff73",
+            "image": "registry.redhat.io/container-native-virtualization/kubevirt-ssp-operator-rhel9@sha256:925f84023ac89958033a485587ea26647af12cec0f85dabeede0d29dc5bbff73"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/kubevirt-storage-checkup-rhel9@sha256:eb771dbf99607ccf8c1d8a0292dde021f223ff59ec79b06103499a340dcf610c",
+            "image": "registry.redhat.io/container-native-virtualization/kubevirt-storage-checkup-rhel9@sha256:eb771dbf99607ccf8c1d8a0292dde021f223ff59ec79b06103499a340dcf610c"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/kubevirt-tekton-tasks-create-datavolume-rhel9@sha256:98e1d6835ed82d0c72439a38040927660c622f60c74677959d35875023ec7bb1",
+            "image": "registry.redhat.io/container-native-virtualization/kubevirt-tekton-tasks-create-datavolume-rhel9@sha256:98e1d6835ed82d0c72439a38040927660c622f60c74677959d35875023ec7bb1"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/kubevirt-tekton-tasks-disk-virt-customize-rhel9@sha256:1e6707cb3e654e3e80c91cc31d86067b6206042d4f9c6029b6085822f4e52d96",
+            "image": "registry.redhat.io/container-native-virtualization/kubevirt-tekton-tasks-disk-virt-customize-rhel9@sha256:1e6707cb3e654e3e80c91cc31d86067b6206042d4f9c6029b6085822f4e52d96"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/kubevirt-template-validator-rhel9@sha256:5471c331acfce2199e8205b488178176299c15b64f52447a258e6b6ed5c14d0c",
+            "image": "registry.redhat.io/container-native-virtualization/kubevirt-template-validator-rhel9@sha256:5471c331acfce2199e8205b488178176299c15b64f52447a258e6b6ed5c14d0c"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/libguestfs-tools-rhel9@sha256:d45e6d8f0621b5315d97ab8cf2316e48bb23a2c09dc85a62dfcadb65613c4219",
+            "image": "registry.redhat.io/container-native-virtualization/libguestfs-tools-rhel9@sha256:d45e6d8f0621b5315d97ab8cf2316e48bb23a2c09dc85a62dfcadb65613c4219"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/multus-dynamic-networks-rhel9@sha256:6eb1b937b296e81e5602f9dc04d482018b4922d064742db1b0c09ff3cefa54c8",
+            "image": "registry.redhat.io/container-native-virtualization/multus-dynamic-networks-rhel9@sha256:6eb1b937b296e81e5602f9dc04d482018b4922d064742db1b0c09ff3cefa54c8"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/ocp-virt-validation-checkup-rhel9@sha256:059f1f950c3ca87fb2fc6d0bfa3d994b200f0f013e541bf73619c7f4bc1e9d3a",
+            "image": "registry.redhat.io/container-native-virtualization/ocp-virt-validation-checkup-rhel9@sha256:059f1f950c3ca87fb2fc6d0bfa3d994b200f0f013e541bf73619c7f4bc1e9d3a"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/ovs-cni-plugin-rhel9@sha256:5544373a2cf982d3822b4f8bad99d0ce08529357066f1b5a805045630fef1171",
+            "image": "registry.redhat.io/container-native-virtualization/ovs-cni-plugin-rhel9@sha256:5544373a2cf982d3822b4f8bad99d0ce08529357066f1b5a805045630fef1171"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/passt-network-binding-plugin-cni-rhel9@sha256:6557ea31582ca194f3282f6dea6bafb0851c85e431d725c1a603c7fd2a101a1f",
+            "image": "registry.redhat.io/container-native-virtualization/passt-network-binding-plugin-cni-rhel9@sha256:6557ea31582ca194f3282f6dea6bafb0851c85e431d725c1a603c7fd2a101a1f"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/passt-network-binding-plugin-sidecar-rhel9@sha256:1644dadfb27d4e05cfbcb847a4c32e19b53ccb17f50cd441bfb0f603072dcbba",
+            "image": "registry.redhat.io/container-native-virtualization/passt-network-binding-plugin-sidecar-rhel9@sha256:1644dadfb27d4e05cfbcb847a4c32e19b53ccb17f50cd441bfb0f603072dcbba"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/pr-helper-rhel9@sha256:2221ff4909d8cd286f2c606f00b3a1d88968d1b7e6cddedf6a07aaf465113cec",
+            "image": "registry.redhat.io/container-native-virtualization/pr-helper-rhel9@sha256:2221ff4909d8cd286f2c606f00b3a1d88968d1b7e6cddedf6a07aaf465113cec"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/redfish-event-listener-rhel9@sha256:67c36fd06a113202eddd638e3e4aad2f18844cc3b2473faf4b14f8bd82437173",
+            "image": "registry.redhat.io/container-native-virtualization/redfish-event-listener-rhel9@sha256:67c36fd06a113202eddd638e3e4aad2f18844cc3b2473faf4b14f8bd82437173"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/sidecar-shim-rhel9@sha256:30da2e8249b3103c7ef2edbecf191258b00e45baa1f075d0fc53241cb52fe2f1",
+            "image": "registry.redhat.io/container-native-virtualization/sidecar-shim-rhel9@sha256:30da2e8249b3103c7ef2edbecf191258b00e45baa1f075d0fc53241cb52fe2f1"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-api-rhel9@sha256:ed0c40ae425c7232eaed059b27de82c06278fa48e9bebb26d510bd8419f6538f",
+            "image": "registry.redhat.io/container-native-virtualization/virt-api-rhel9@sha256:ed0c40ae425c7232eaed059b27de82c06278fa48e9bebb26d510bd8419f6538f"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-artifacts-server-rhel9@sha256:8bb1202ef029525292da0d608eb2795b1c9dbed612ca414207258fa95067b340",
+            "image": "registry.redhat.io/container-native-virtualization/virt-artifacts-server-rhel9@sha256:8bb1202ef029525292da0d608eb2795b1c9dbed612ca414207258fa95067b340"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-cdi-apiserver-rhel9@sha256:1eef9d20a3cfc419922f94cfc8c7de3593f510dc066072480ecec293440b24a4",
+            "image": "registry.redhat.io/container-native-virtualization/virt-cdi-apiserver-rhel9@sha256:1eef9d20a3cfc419922f94cfc8c7de3593f510dc066072480ecec293440b24a4"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-cdi-cloner-rhel9@sha256:29573a86ab69e3f4f4b5b9691103ca1b8d82f27a19d95ba883ed9f38351fee66",
+            "image": "registry.redhat.io/container-native-virtualization/virt-cdi-cloner-rhel9@sha256:29573a86ab69e3f4f4b5b9691103ca1b8d82f27a19d95ba883ed9f38351fee66"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-cdi-controller-rhel9@sha256:6b84efdd35cd7cdf8b330177a8fb23b520a9d26ac8eedbb58273037aeef25bba",
+            "image": "registry.redhat.io/container-native-virtualization/virt-cdi-controller-rhel9@sha256:6b84efdd35cd7cdf8b330177a8fb23b520a9d26ac8eedbb58273037aeef25bba"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-cdi-importer-rhel9@sha256:c967b06fe4e7887ae421bfa09de716a0385dcb28c9b05a38eaedf7eff0e2791b",
+            "image": "registry.redhat.io/container-native-virtualization/virt-cdi-importer-rhel9@sha256:c967b06fe4e7887ae421bfa09de716a0385dcb28c9b05a38eaedf7eff0e2791b"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-cdi-operator-rhel9@sha256:6a9e022d6b570581da1d1c76c921b4fff023b4b5fbc7948dcd767e9badfc673e",
+            "image": "registry.redhat.io/container-native-virtualization/virt-cdi-operator-rhel9@sha256:6a9e022d6b570581da1d1c76c921b4fff023b4b5fbc7948dcd767e9badfc673e"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-cdi-uploadproxy-rhel9@sha256:2a279160fa2404a8d70e165ed1823599a2dcfa9335bc2572fa73a6f48956912f",
+            "image": "registry.redhat.io/container-native-virtualization/virt-cdi-uploadproxy-rhel9@sha256:2a279160fa2404a8d70e165ed1823599a2dcfa9335bc2572fa73a6f48956912f"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-cdi-uploadserver-rhel9@sha256:9ed777700739f21154317e232f201e5171aa0db06263e4acda5c33d984d4c9ad",
+            "image": "registry.redhat.io/container-native-virtualization/virt-cdi-uploadserver-rhel9@sha256:9ed777700739f21154317e232f201e5171aa0db06263e4acda5c33d984d4c9ad"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-controller-rhel9@sha256:10686eeca93b57f4946466e2b59b9f573922674ebb62099a2ab2fabf88179bb5",
+            "image": "registry.redhat.io/container-native-virtualization/virt-controller-rhel9@sha256:10686eeca93b57f4946466e2b59b9f573922674ebb62099a2ab2fabf88179bb5"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-exportproxy-rhel9@sha256:78ddf5489cec6bfedd00435ca514351c15967b63bc39fb9bbc45b5bf11a01f2c",
+            "image": "registry.redhat.io/container-native-virtualization/virt-exportproxy-rhel9@sha256:78ddf5489cec6bfedd00435ca514351c15967b63bc39fb9bbc45b5bf11a01f2c"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-exportserver-rhel9@sha256:987c3b4371bebe68e69da481127387a7699173574120d027b8ce2de02146f687",
+            "image": "registry.redhat.io/container-native-virtualization/virt-exportserver-rhel9@sha256:987c3b4371bebe68e69da481127387a7699173574120d027b8ce2de02146f687"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-handler-rhel9@sha256:a0420cf5deb8b910f00767b793f325546c43198efa6697d7b1b8ebbdc9b1ab18",
+            "image": "registry.redhat.io/container-native-virtualization/virt-handler-rhel9@sha256:a0420cf5deb8b910f00767b793f325546c43198efa6697d7b1b8ebbdc9b1ab18"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-launcher-4-nv-rhel10@sha256:033660b352613ad69bb532f9abddb34e5f79091a2bd7c9f41ff96c35a3c4b03f",
+            "image": "registry.redhat.io/container-native-virtualization/virt-launcher-4-nv-rhel10@sha256:033660b352613ad69bb532f9abddb34e5f79091a2bd7c9f41ff96c35a3c4b03f"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-launcher-rhel9@sha256:2725b16c46aef7f6c2c950c9fbb9bcd962aa2e4801013280e299b2d9cfad55b9",
+            "image": "registry.redhat.io/container-native-virtualization/virt-launcher-rhel9@sha256:2725b16c46aef7f6c2c950c9fbb9bcd962aa2e4801013280e299b2d9cfad55b9"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-migration-controller-rhel9@sha256:79b6989501b093e38ce56064d04059caf8a77dd97af4967ffcf7ef0bf4871b3f",
+            "image": "registry.redhat.io/container-native-virtualization/virt-migration-controller-rhel9@sha256:79b6989501b093e38ce56064d04059caf8a77dd97af4967ffcf7ef0bf4871b3f"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-migration-operator-rhel9@sha256:e87d070a55b28e61de80086e4763a57b495d1cc81c07e4e4153e25cdff7668ab",
+            "image": "registry.redhat.io/container-native-virtualization/virt-migration-operator-rhel9@sha256:e87d070a55b28e61de80086e4763a57b495d1cc81c07e4e4153e25cdff7668ab"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-operator-rhel9@sha256:f553642051ab8421097333dd575ef5c5766435e293f674576c0c0e3462ac3247",
+            "image": "registry.redhat.io/container-native-virtualization/virt-operator-rhel9@sha256:f553642051ab8421097333dd575ef5c5766435e293f674576c0c0e3462ac3247"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-platform-autopilot-rhel9@sha256:cf2bce7053c9f9aedf4f63696aa2f3edcb75144f1575aff57328bff75b05759e",
+            "image": "registry.redhat.io/container-native-virtualization/virt-platform-autopilot-rhel9@sha256:cf2bce7053c9f9aedf4f63696aa2f3edcb75144f1575aff57328bff75b05759e"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-synchronization-controller-rhel9@sha256:155d7694ddd13423448dcd0fc6bb422e7718c9795ec3811e0d92cc342706ca9f",
+            "image": "registry.redhat.io/container-native-virtualization/virt-synchronization-controller-rhel9@sha256:155d7694ddd13423448dcd0fc6bb422e7718c9795ec3811e0d92cc342706ca9f"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-template-apiserver-rhel9@sha256:6ad08b1df2fb8f6714d87fdfcf1b7cf7ba627f1303cfc48ddd43f84a74261b2c",
+            "image": "registry.redhat.io/container-native-virtualization/virt-template-apiserver-rhel9@sha256:6ad08b1df2fb8f6714d87fdfcf1b7cf7ba627f1303cfc48ddd43f84a74261b2c"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virt-template-controller-rhel9@sha256:e6bfe7a41d9f5b5b7a1b3512913d0b84a2a7cdcdb44547072c2dd359edb5d492",
+            "image": "registry.redhat.io/container-native-virtualization/virt-template-controller-rhel9@sha256:e6bfe7a41d9f5b5b7a1b3512913d0b84a2a7cdcdb44547072c2dd359edb5d492"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/virtio-win-rhel9@sha256:7959e4cef72ffb59c7b68d804e7021a050dd191eb6bc6aeb9322d006f1855359",
+            "image": "registry.redhat.io/container-native-virtualization/virtio-win-rhel9@sha256:7959e4cef72ffb59c7b68d804e7021a050dd191eb6bc6aeb9322d006f1855359"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/vm-console-proxy-rhel9@sha256:d724f61fb9d7e98aaa0bb47f3bfee58f992b1e8434b42751c196d85666b5e520",
+            "image": "registry.redhat.io/container-native-virtualization/vm-console-proxy-rhel9@sha256:d724f61fb9d7e98aaa0bb47f3bfee58f992b1e8434b42751c196d85666b5e520"
+        },
+        {
+            "name": "registry.redhat.io/container-native-virtualization/wasp-agent-rhel9@sha256:b505c9aa003e919f15afa2b3dd033f5f9b398c644b22dca8251c4dd6f3f3962e",
+            "image": "registry.redhat.io/container-native-virtualization/wasp-agent-rhel9@sha256:b505c9aa003e919f15afa2b3dd033f5f9b398c644b22dca8251c4dd6f3f3962e"
+        },
+        {
+            "name": "registry.redhat.io/migration-toolkit-virtualization/mtv-rhv-populator-rhel8@sha256:dd0d268b6a1f5a48105df78fa3dcbccf3de40c492c5ae7c4c597a58a816dbeca",
+            "image": "registry.redhat.io/migration-toolkit-virtualization/mtv-rhv-populator-rhel8@sha256:dd0d268b6a1f5a48105df78fa3dcbccf3de40c492c5ae7c4c597a58a816dbeca"
+        },
+        {
+            "name": "registry.redhat.io/openshift4/ose-coredns-rhel9@sha256:edea1ba22d3d209aca3a5a2da256db9e7ff7a54b9f7d697068490b6e69438f5b",
+            "image": "registry.redhat.io/openshift4/ose-coredns-rhel9@sha256:edea1ba22d3d209aca3a5a2da256db9e7ff7a54b9f7d697068490b6e69438f5b"
+        },
+        {
+            "name": "registry.redhat.io/openshift4/ose-csi-external-provisioner-rhel9@sha256:a98c005d267bad6283399c087e8ef763cb1475f100f0dd95af1bacfc506eacb4",
+            "image": "registry.redhat.io/openshift4/ose-csi-external-provisioner-rhel9@sha256:a98c005d267bad6283399c087e8ef763cb1475f100f0dd95af1bacfc506eacb4"
+        },
+        {
+            "name": "registry.redhat.io/openshift4/ose-csi-external-snapshotter-rhel9@sha256:3c67ba0abb258e7f7f490c43cebf6be3e40e4a6068e4d843b5c3aaf5e9509536",
+            "image": "registry.redhat.io/openshift4/ose-csi-external-snapshotter-rhel9@sha256:3c67ba0abb258e7f7f490c43cebf6be3e40e4a6068e4d843b5c3aaf5e9509536"
+        },
+        {
+            "name": "registry.redhat.io/openshift4/ose-csi-livenessprobe-rhel9@sha256:f8ed4436e7f96fe7da1ccaa05ced7151f28299c787d855e44c6c1c8733d75bd5",
+            "image": "registry.redhat.io/openshift4/ose-csi-livenessprobe-rhel9@sha256:f8ed4436e7f96fe7da1ccaa05ced7151f28299c787d855e44c6c1c8733d75bd5"
+        },
+        {
+            "name": "registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:f94e2e21bb13248391e902e543e9a6fdb637070128ec9c68a0e06da43b5a3bf6",
+            "image": "registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:f94e2e21bb13248391e902e543e9a6fdb637070128ec9c68a0e06da43b5a3bf6"
+        },
+        {
+            "name": "registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:fe804411633aefea64edd66dcb2d0b633cc8427a8ac8579e7b5165ee68090455",
+            "image": "registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:fe804411633aefea64edd66dcb2d0b633cc8427a8ac8579e7b5165ee68090455"
+        }
+    ]
+}
+{
+    "schema": "olm.bundle",
     "name": "kubevirt-hyperconverged-operator.v4.22.2",
     "package": "kubevirt-hyperconverged",
     "image": "registry.redhat.io/container-native-virtualization/hco-bundle-registry-rhel9@sha256:37686751ea08b15ec3a9b20187e8e2b57cbd7dd9519b0c48bc6922545a7cc808",
@@ -33917,653 +34527,6 @@
         {
             "name": "registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:3bd7f9c5f1e88c7330d645cdc9f43bc72617f917751bd34314f36f4682b95585",
             "image": "registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:3bd7f9c5f1e88c7330d645cdc9f43bc72617f917751bd34314f36f4682b95585"
-        }
-    ]
-}
-{
-    "schema": "olm.bundle",
-    "name": "kubevirt-hyperconverged-operator.v4.99.0-0.1796899148",
-    "package": "kubevirt-hyperconverged",
-    "image": "registry.redhat.io/container-native-virtualization/hco-bundle-registry-rhel9@sha256:9b5850345669bb8884990c9077e6e7a083bfc678445ec0ff5b14bb002954ee0d",
-    "properties": [
-        {
-            "type": "olm.gvk",
-            "value": {
-                "group": "aaq.kubevirt.io",
-                "kind": "AAQ",
-                "version": "v1alpha1"
-            }
-        },
-        {
-            "type": "olm.gvk",
-            "value": {
-                "group": "cdi.kubevirt.io",
-                "kind": "CDI",
-                "version": "v1alpha1"
-            }
-        },
-        {
-            "type": "olm.gvk",
-            "value": {
-                "group": "cdi.kubevirt.io",
-                "kind": "CDI",
-                "version": "v1beta1"
-            }
-        },
-        {
-            "type": "olm.gvk",
-            "value": {
-                "group": "filerestore.kubevirt.io",
-                "kind": "FileRestoreOperator",
-                "version": "v1alpha1"
-            }
-        },
-        {
-            "type": "olm.gvk",
-            "value": {
-                "group": "filerestore.kubevirt.io",
-                "kind": "VirtualMachineFileRestore",
-                "version": "v1alpha1"
-            }
-        },
-        {
-            "type": "olm.gvk",
-            "value": {
-                "group": "hco.kubevirt.io",
-                "kind": "HyperConverged",
-                "version": "v1"
-            }
-        },
-        {
-            "type": "olm.gvk",
-            "value": {
-                "group": "hco.kubevirt.io",
-                "kind": "HyperConverged",
-                "version": "v1beta1"
-            }
-        },
-        {
-            "type": "olm.gvk",
-            "value": {
-                "group": "hostpathprovisioner.kubevirt.io",
-                "kind": "HostPathProvisioner",
-                "version": "v1beta1"
-            }
-        },
-        {
-            "type": "olm.gvk",
-            "value": {
-                "group": "kubevirt.io",
-                "kind": "KubeVirt",
-                "version": "v1"
-            }
-        },
-        {
-            "type": "olm.gvk",
-            "value": {
-                "group": "kubevirt.io",
-                "kind": "KubeVirt",
-                "version": "v1alpha3"
-            }
-        },
-        {
-            "type": "olm.gvk",
-            "value": {
-                "group": "migrations.kubevirt.io",
-                "kind": "MigController",
-                "version": "v1alpha1"
-            }
-        },
-        {
-            "type": "olm.gvk",
-            "value": {
-                "group": "networkaddonsoperator.network.kubevirt.io",
-                "kind": "NetworkAddonsConfig",
-                "version": "v1"
-            }
-        },
-        {
-            "type": "olm.gvk",
-            "value": {
-                "group": "networkaddonsoperator.network.kubevirt.io",
-                "kind": "NetworkAddonsConfig",
-                "version": "v1alpha1"
-            }
-        },
-        {
-            "type": "olm.gvk",
-            "value": {
-                "group": "ssp.kubevirt.io",
-                "kind": "SSP",
-                "version": "v1beta2"
-            }
-        },
-        {
-            "type": "olm.gvk",
-            "value": {
-                "group": "ssp.kubevirt.io",
-                "kind": "SSP",
-                "version": "v1beta3"
-            }
-        },
-        {
-            "type": "olm.package",
-            "value": {
-                "packageName": "kubevirt-hyperconverged",
-                "version": "4.99.0-0.1796899148"
-            }
-        },
-        {
-            "type": "olm.csv.metadata",
-            "value": {
-                "annotations": {
-                    "alm-examples": "[{\"apiVersion\":\"hco.kubevirt.io/v1\",\"kind\":\"HyperConverged\",\"metadata\":{\"annotations\":{\"deployOVS\":\"false\"},\"name\":\"kubevirt-hyperconverged\",\"namespace\":\"openshift-cnv\"},\"spec\":{}},{\"apiVersion\":\"networkaddonsoperator.network.kubevirt.io/v1\",\"kind\":\"NetworkAddonsConfig\",\"metadata\":{\"name\":\"cluster\"},\"spec\":{\"imagePullPolicy\":\"IfNotPresent\",\"kubeMacPool\":{\"rangeEnd\":\"FD:FF:FF:FF:FF:FF\",\"rangeStart\":\"02:00:00:00:00:00\"},\"linuxBridge\":{},\"macvtap\":{},\"multus\":{},\"ovs\":{}}},{\"apiVersion\":\"kubevirt.io/v1\",\"kind\":\"KubeVirt\",\"metadata\":{\"name\":\"kubevirt\",\"namespace\":\"kubevirt\"},\"spec\":{\"imagePullPolicy\":\"Always\"}},{\"apiVersion\":\"ssp.kubevirt.io/v1beta2\",\"kind\":\"SSP\",\"metadata\":{\"name\":\"ssp-sample\",\"namespace\":\"kubevirt\"},\"spec\":{\"commonTemplates\":{\"namespace\":\"kubevirt\"},\"featureGates\":{\"deployVmConsoleProxy\":true},\"templateValidator\":{\"replicas\":2}}},{\"apiVersion\":\"ssp.kubevirt.io/v1beta3\",\"kind\":\"SSP\",\"metadata\":{\"name\":\"ssp-sample\",\"namespace\":\"kubevirt\"},\"spec\":{\"commonTemplates\":{\"namespace\":\"kubevirt\"},\"templateValidator\":{\"replicas\":2}}},{\"apiVersion\":\"cdi.kubevirt.io/v1beta1\",\"kind\":\"CDI\",\"metadata\":{\"name\":\"cdi\",\"namespace\":\"cdi\"},\"spec\":{\"imagePullPolicy\":\"IfNotPresent\"}},{\"apiVersion\":\"hostpathprovisioner.kubevirt.io/v1beta1\",\"kind\":\"HostPathProvisioner\",\"metadata\":{\"name\":\"hostpath-provisioner\"},\"spec\":{\"imagePullPolicy\":\"IfNotPresent\",\"storagePools\":[{\"name\":\"local\",\"path\":\"/var/hpvolumes\",\"pvcTemplate\":{\"accessModes\":[\"ReadWriteOnce\"],\"resources\":{\"requests\":{\"storage\":\"50Gi\"}}}}],\"workload\":{\"nodeSelector\":{\"kubernetes.io/os\":\"linux\"}}}},{\"apiVersion\":\"aaq.kubevirt.io/v1alpha1\",\"kind\":\"AAQ\",\"metadata\":{\"name\":\"aaq\",\"namespace\":\"aaq\"},\"spec\":{\"imagePullPolicy\":\"IfNotPresent\"}},{\"apiVersion\":\"migrations.kubevirt.io/v1alpha1\",\"kind\":\"MigController\",\"metadata\":{\"name\":\"migcontroller\"},\"spec\":{\"imagePullPolicy\":\"IfNotPresent\"}},{\"apiVersion\":\"filerestore.kubevirt.io/v1alpha1\",\"kind\":\"FileRestoreOperator\",\"metadata\":{\"name\":\"vm-file-restore-operator\",\"namespace\":\"file-restore\"},\"spec\":{\"imagePullPolicy\":\"IfNotPresent\"}}]",
-                    "capabilities": "Deep Insights",
-                    "categories": "OpenShift Optional",
-                    "certified": "true",
-                    "console.openshift.io/disable-operand-delete": "true",
-                    "containerImage": "registry.redhat.io/container-native-virtualization/hyperconverged-cluster-operator-rhel9@sha256:b20d9144f68ecd2864f7feaae813fd949c22aeabe6e2b06d909bb6f5388b9b60",
-                    "createdAt": "2026-12-10 10:39:10",
-                    "description": "Creates and maintains an OpenShift Virtualization Deployment",
-                    "features.operators.openshift.io/cnf": "false",
-                    "features.operators.openshift.io/cni": "true",
-                    "features.operators.openshift.io/csi": "true",
-                    "features.operators.openshift.io/disconnected": "true",
-                    "features.operators.openshift.io/fips-compliant": "true",
-                    "features.operators.openshift.io/proxy-aware": "true",
-                    "features.operators.openshift.io/tls-profiles": "true",
-                    "features.operators.openshift.io/token-auth-aws": "false",
-                    "features.operators.openshift.io/token-auth-azure": "false",
-                    "features.operators.openshift.io/token-auth-gcp": "false",
-                    "openshift.io/required-scc": "restricted-v2",
-                    "operatorframework.io/initialization-resource": "{\"apiVersion\":\"hco.kubevirt.io/v1\",\"kind\":\"HyperConverged\",\"metadata\":{\"annotations\":{\"deployOVS\":\"false\"},\"name\":\"kubevirt-hyperconverged\",\"namespace\":\"openshift-cnv\"},\"spec\":{}}",
-                    "operatorframework.io/suggested-namespace-template": "{\n  \"apiVersion\": \"v1\",\n  \"kind\": \"Namespace\",\n  \"metadata\": {\n    \"name\": \"openshift-cnv\",\n    \"labels\": {\n      \"pod-security.kubernetes.io/audit\": \"privileged\",\n      \"pod-security.kubernetes.io/audit-version\": \"latest\",\n      \"pod-security.kubernetes.io/enforce\": \"privileged\",\n      \"pod-security.kubernetes.io/enforce-version\": \"latest\",\n      \"pod-security.kubernetes.io/warn\": \"privileged\",\n      \"pod-security.kubernetes.io/warn-version\": \"latest\"\n    }\n  }\n}",
-                    "operators.openshift.io/infrastructure-features": "[\"disconnected\",\"proxy-aware\",\"fips\",\"sno\"]",
-                    "operators.openshift.io/must-gather-image": "registry.redhat.io/container-native-virtualization/cnv-must-gather-rhel9@sha256:7c29865d98f5828d9feb45becb950974fd55520035bf1a95622e75a59a930288",
-                    "operators.openshift.io/valid-subscription": "[\"OpenShift Kubernetes Engine\", \"OpenShift Container Platform\", \"OpenShift Platform Plus\"]",
-                    "operators.operatorframework.io/internal-objects": "[\"networkaddonsconfigs.networkaddonsoperator.network.kubevirt.io\",\"kubevirts.kubevirt.io\",\"ssps.ssp.kubevirt.io\",\"ssps.ssp.kubevirt.io\",\"cdis.cdi.kubevirt.io\",\"aaqs.aaq.kubevirt.io\",\"migcontrollers.migrations.kubevirt.io\",\"filerestoreoperators.filerestore.kubevirt.io\",\"virtualmachinefilerestores.filerestore.kubevirt.io\"]",
-                    "repository": "https://github.com/kubevirt/hyperconverged-cluster-operator",
-                    "support": "Red Hat",
-                    "test-images-nvrs": "cdi-func-test-bad-webserver@sha256:6bd62cd4cd1776207e4f9f0b0b4ecb17f3e1c4390b02c072446ebec891d6e9ef,cdi-func-test-registry-populate-rhel9@sha256:dcf913becf02d99cec89d24299397a9102be8acb50e3ebe1b6650be63913f4f4,cdi-func-test-imageio@sha256:1f65cc36ae51a97fa7b245e6792b2bf55d44639c1e184af1ac8cbe5cbf8c55b3,cdi-func-test-registry-init-rhel9@sha256:b32988c23f4d02726525696ff831735aad1eb7053a6f1642824f98392455315e,cdi-func-test-cirros-qcow2-rhel9@sha256:2158ad3c20d452f336f0a80cdc86601d505f5dce4a2ba4cb26a80651c920c059,cirros-container-disk-demo-test-rhel9@sha256:4496a4757bf06a66e0aae4e6c354c73a0fc312d9d7d8c00af3d22e7a322e5eba,aaq-test-rhel9@sha256:2cb7aed337f16cbd7b1f0c6c9458709e39b63ea5112d9e2cd1acb0a03b3dca24,cdi-func-test-imageio-rhel9@sha256:6e6c7c65193843091813eb14ee47c92123ca03321162da21955e9daac9fc65c0,alpine-with-test-tooling-container-disk@sha256:db9c02bee71ff36b4ac240fa71607ec27a24f0df6db279d44ee8011def20b7a0,alpine-container-disk-demo-test-rhel9@sha256:207a472708942f3149a278aeb336f683b4b3d87b9bc7722ef456d2506547b2cd,kubevirt-test-helpers-rhel9@sha256:13ab56fdc05ac65d5b961beb8f8677d745f2adb9cd43adf14512f5d6022b0851,kubevirt-test-utility@sha256:946b4ab1cd4d9bddf449b8150963ed397d271cec983a78b3ab3b14149ab0df82,cdi-func-test-file-host-http-rhel9@sha256:e9dd9f1f8bb77273dde9fe0cea1303024bece7cf870b516a85c15f1df31d558b,vm-killer-test-rhel9@sha256:a25e87f6e0a6dca85626b5320f69e06722dc34d19419b6fd7d1308d5e10cb83c,cdi-func-test-registry@sha256:66a470f6d084eb0e8bc5e0f3559e517289db17ba4d190e4e4623bbf5843439b1,cdi-func-test-tinycore-rhel9@sha256:5ec892d32b7a7cda8587d1d4d3fc7fbbf97057c598ae2c5d25df3e5a73c553fb,cdi-func-test-cirros-qcow2@sha256:d629819e2182ed2112563074e1d9ba1c5586cc14b78df1c63c32ee424346d4b5,cdi-func-test-registry-rhel9@sha256:657949a88d1470c97727b1ba53eb880ceda0bccba19d0259c599d070ad3d3059,kubevirt-ssp-operator-test-rhel9@sha256:32b31b012f0f415d971623e22b07cd40536fb0fd2f32d147459cc978bf9659c1,cdi-func-test-proxy-rhel9@sha256:9bcb1b890cdc9d7cb14a2cb2218736b411342e8fa0774e8085e5e1c53fbd8e32,kubevirt-tekton-tasks-test-rhel9@sha256:c11463b3564b24c2ab0ecc141935884da8f6ad8830910e87c8c33e8137849d91,vm-file-restore-operator-test@sha256:ee09faeed3887e3683440fed1310cad7bc5418189d5cd4116b954868e27d70e3,kubevirt-common-instancetypes-test-rhel9@sha256:cb732a03cc6fa1b3585936857e04dc02a7229dafc9c63078339de578bd3d9ab0,cdi-func-test-registry-init@sha256:5d135fcc54d54b61f721f3abf943dc5bd39ddbfd8c8cc3c80b11d0e7e519d7ec,example-disk-mutation-hook-sidecar-test-rhel9@sha256:5511119f780bc5e794873f1581915cbb50215d2eddb33ccf73b4277cd601df05,example-cloudinit-hook-sidecar-test-rhel9@sha256:abe74156f56d003e1c5ea520a2bbec2cc84151c422db35e6f3400b887bde563b,cdi-func-test-file-host-http@sha256:c94b6cf2b08281ee17c1feb7606d0b7e8fad3bffc45c2df795067bc3c5a4fcbe,cdi-func-test-bad-webserver-rhel9@sha256:49c71e3bbb7de2ad3dbeec01b7670560049da515936358ab2f45786de1bf369b,vddk-test@sha256:4cfe4ba1766dad631fe076df149bae05e6c0107a7467a55d060e75488fa5c1f4,virtio-container-disk-test-rhel9@sha256:0ddf0d291b50c069a175f4d5f6322ed9a73c729374063dea6d2f4afb86516df4,cdi-func-test-registry-populate@sha256:165acb66bd23393a8ef7eccf7cd8cc159b5d96d60697852c70e75799eabc0a3b,winrmcli-test-rhel9@sha256:3c7ba75ebf12ccd801e765a331de616433c8cf737d7b91a9fae4d61c255f6f40,cdi-test-utility-rhel9@sha256:82a26d8917cc56cba594d84f4eb6cde4d68865e6cb81247b2890ec12ecd5982c,vddk-test-rhel9@sha256:640c5b3a1bc7f8c486fa7c92d5f56675c4e99118525532224091effd70cfbd39,cdi-func-test-sample-populator-rhel9@sha256:f44efce0d0610d82cd77e5388a1111687ea91a4953a2719cffd2f4a7869fd235,cirros-custom-container-disk-demo-test-rhel9@sha256:7c571237bb3257aa123172c3fb530767077d4c314bbc9bf9590281708948c69c,alpine-with-test-tooling-container-disk-rhel9@sha256:1379d364c749564423d873c28b20bbbbaa58e02457149e5a22332fc0ef3fc58f,vddk-init-test-rhel9@sha256:746172b690d1cda7b7befafbee86afd98d05dc593332cd5a340a13eb19339c1e,cdi-func-test-file-host-init-rhel9@sha256:4aa0a82c2cfda9a9e17ece499c73c765da9a35d2abcc0c6b3ffd3dcb5aa99dd6,cdi-func-test-file-host-init@sha256:84ceaeabb73fb5151fe650abaa32f3e8a3fd93fe98fb9f606dd4fac9973e658c,disks-images-provider-test-rhel9@sha256:07848983bc89bf5d61351d200606877a4b1c64ed4e4960148f7bb2a130b0a071,imageio-init-test-rhel9@sha256:f1bc0377997ce3e78f19edcda542bd7dd6215ffbe3f673a0872a9b78fe263568,cdi-func-test-sample-populator@sha256:2bd2565ec9c3bda8bf1bf7da90ff75ab9376b9655d2ade39dd59650e228e8bb4,virt-template-test-rhel9@sha256:16e6f2942dbe46682621b04d1d18eb7d32a086797a0cb06615ad1851b8a522b1,fedora-with-test-tooling-container-disk@sha256:0d4be6143f96d14af53d4dd0316ed31f378e3df531ffd38850907680fdb65e9d,vcenter-simulator-test-rhel9@sha256:dc64010d0842a04abcb018bb1cc5d38bcb1c3fd1032ce4fb95f40782a994a9c5,cdi-func-test-proxy@sha256:224d0564c19d1e291a9a5846546aa4e61e8bf9d2129dcaee982eba611124fc79,fedora-realtime-container-disk-test-rhel9@sha256:7cacaf34aeddb2c1f5edd153e777181aff9ee7182aebc094eec9bc7a96b90337,hyperconverged-cluster-operator-test-rhel9@sha256:efe32179b5d9dd2895b4be5387d3690ebce938b2d2c4dc0ab03a28f12171a749,fedora-with-test-tooling-container-disk-rhel9@sha256:4f7d1b14a76b6449043ebafe67da09f333a2bdfc645a7eb5cf67f4ac216dd1cc,kubevirt-test-helpers@sha256:45e731b8877f228b335d022cbd4de94165e571c313061ddf4d45e5943a22427e,cdi-func-test-tinycore@sha256:3bcd1d502f30f3af20a2ec936bacd9238a50a19d57ceec378df01b24bf2bc898,example-hook-sidecar-test-rhel9@sha256:4863fd984648dcc799acf45ede0d65af1df531db1c4eb2b557db562513568b79,alpine-ext-kernel-boot-demo-test-rhel9@sha256:b593ebedb98505202458df7b7166381a4db2e5aa1aa767bf4af2e59f8a3c8f6b"
-                },
-                "apiServiceDefinitions": {},
-                "crdDescriptions": {
-                    "owned": [
-                        {
-                            "name": "hyperconvergeds.hco.kubevirt.io",
-                            "version": "v1",
-                            "kind": "HyperConverged",
-                            "displayName": "OpenShift Virtualization Deployment",
-                            "description": "Represents the deployment of OpenShift Virtualization",
-                            "specDescriptors": [
-                                {
-                                    "path": "deployment.nodePlacements.infra.affinity.nodeAffinity",
-                                    "displayName": "Infra components node affinity",
-                                    "description": "nodeAffinity describes node affinity scheduling rules for the infra pods.",
-                                    "x-descriptors": [
-                                        "urn:alm:descriptor:com.tectonic.ui:nodeAffinity"
-                                    ]
-                                },
-                                {
-                                    "path": "deployment.nodePlacements.infra.affinity.podAffinity",
-                                    "displayName": "Infra components pod affinity",
-                                    "description": "podAffinity describes pod affinity scheduling rules for the infra pods.",
-                                    "x-descriptors": [
-                                        "urn:alm:descriptor:com.tectonic.ui:podAffinity"
-                                    ]
-                                },
-                                {
-                                    "path": "deployment.nodePlacements.infra.affinity.podAntiAffinity",
-                                    "displayName": "Infra components pod anti-affinity",
-                                    "description": "podAntiAffinity describes pod anti affinity scheduling rules for the infra pods.",
-                                    "x-descriptors": [
-                                        "urn:alm:descriptor:com.tectonic.ui:podAntiAffinity"
-                                    ]
-                                },
-                                {
-                                    "path": "deployment.nodePlacements.workload.affinity.nodeAffinity",
-                                    "displayName": "Workloads components node affinity",
-                                    "description": "nodeAffinity describes node affinity scheduling rules for the workloads pods.",
-                                    "x-descriptors": [
-                                        "urn:alm:descriptor:com.tectonic.ui:nodeAffinity"
-                                    ]
-                                },
-                                {
-                                    "path": "deployment.nodePlacements.workload.affinity.podAffinity",
-                                    "displayName": "Workloads components pod affinity",
-                                    "description": "podAffinity describes pod affinity scheduling rules for the workloads pods.",
-                                    "x-descriptors": [
-                                        "urn:alm:descriptor:com.tectonic.ui:podAffinity"
-                                    ]
-                                },
-                                {
-                                    "path": "deployment.nodePlacements.workload.affinity.podAntiAffinity",
-                                    "displayName": "Workloads components pod anti-affinity",
-                                    "description": "podAntiAffinity describes pod anti affinity scheduling rules for the workloads pods.",
-                                    "x-descriptors": [
-                                        "urn:alm:descriptor:com.tectonic.ui:podAntiAffinity"
-                                    ]
-                                },
-                                {
-                                    "path": "version",
-                                    "displayName": "HIDDEN FIELDS - operator version",
-                                    "description": "HIDDEN FIELDS - operator version.",
-                                    "x-descriptors": [
-                                        "urn:alm:descriptor:com.tectonic.ui:hidden"
-                                    ]
-                                }
-                            ]
-                        },
-                        {
-                            "name": "networkaddonsconfigs.networkaddonsoperator.network.kubevirt.io",
-                            "version": "v1",
-                            "kind": "NetworkAddonsConfig",
-                            "displayName": "Cluster Network Addons",
-                            "description": "Cluster Network Addons"
-                        },
-                        {
-                            "name": "kubevirts.kubevirt.io",
-                            "version": "v1",
-                            "kind": "KubeVirt",
-                            "displayName": "KubeVirt deployment",
-                            "description": "Represents a KubeVirt deployment"
-                        },
-                        {
-                            "name": "ssps.ssp.kubevirt.io",
-                            "version": "v1beta2",
-                            "kind": "SSP",
-                            "displayName": "SSP",
-                            "description": "SSP is the Schema for the ssps API"
-                        },
-                        {
-                            "name": "ssps.ssp.kubevirt.io",
-                            "version": "v1beta3",
-                            "kind": "SSP"
-                        },
-                        {
-                            "name": "cdis.cdi.kubevirt.io",
-                            "version": "v1beta1",
-                            "kind": "CDI",
-                            "displayName": "CDI deployment",
-                            "description": "Represents a CDI deployment"
-                        },
-                        {
-                            "name": "hostpathprovisioners.hostpathprovisioner.kubevirt.io",
-                            "version": "v1beta1",
-                            "kind": "HostPathProvisioner",
-                            "displayName": "HostPathProvisioner Deployment",
-                            "description": "Represents the deployment of HostPathProvisioner"
-                        },
-                        {
-                            "name": "aaqs.aaq.kubevirt.io",
-                            "version": "v1alpha1",
-                            "kind": "AAQ",
-                            "displayName": "AAQ deployment",
-                            "description": "Represents a AAQ deployment"
-                        },
-                        {
-                            "name": "migcontrollers.migrations.kubevirt.io",
-                            "version": "v1alpha1",
-                            "kind": "MigController",
-                            "displayName": "KubeVirt Migration Controller deployment",
-                            "description": "Represents a kubevirt migration controller deployment"
-                        },
-                        {
-                            "name": "filerestoreoperators.filerestore.kubevirt.io",
-                            "version": "v1alpha1",
-                            "kind": "FileRestoreOperator",
-                            "displayName": "File Restore Operator",
-                            "description": "Represents the deployment of the VM File Restore Operator"
-                        },
-                        {
-                            "name": "virtualmachinefilerestores.filerestore.kubevirt.io",
-                            "version": "v1alpha1",
-                            "kind": "VirtualMachineFileRestore",
-                            "displayName": "Virtual Machine File Restore",
-                            "description": "Represents a file-level restore operation from a VM snapshot"
-                        }
-                    ]
-                },
-                "description": "# Requirements\nYour cluster must be installed on bare metal infrastructure with Red Hat Enterprise Linux CoreOS workers.\n\n# Details\n**OpenShift Virtualization** extends Red Hat OpenShift Container Platform, allowing you to host and manage virtualized workloads on the same platform as container-based workloads. From the OpenShift Container Platform web console, you can import a VMware virtual machine from vSphere, create new or clone existing VMs, perform live migrations between nodes, and more. You can use OpenShift Virtualization to manage both Linux and Windows VMs.\n\nThe technology behind OpenShift Virtualization is developed in the [KubeVirt](https://kubevirt.io) open source community. The KubeVirt project extends [Kubernetes](https://kubernetes.io) by adding additional virtualization resource types through [Custom Resource Definitions](https://kubernetes.io/docs/tasks/access-kubernetes-api/extend-api-custom-resource-definitions/) (CRDs). Administrators can use Custom Resource Definitions to manage `VirtualMachine` resources alongside all other resources that Kubernetes provides.",
-                "displayName": "OpenShift Virtualization",
-                "installModes": [
-                    {
-                        "type": "OwnNamespace",
-                        "supported": true
-                    },
-                    {
-                        "type": "SingleNamespace",
-                        "supported": true
-                    },
-                    {
-                        "type": "MultiNamespace",
-                        "supported": false
-                    },
-                    {
-                        "type": "AllNamespaces",
-                        "supported": true
-                    }
-                ],
-                "keywords": [
-                    "KubeVirt",
-                    "Virtualization",
-                    "VM",
-                    "CNV",
-                    "Container-native virtualization",
-                    "Container native virtualization",
-                    "Virt",
-                    "Virtual"
-                ],
-                "labels": {
-                    "operatorframework.io/arch.amd64": "supported",
-                    "operatorframework.io/arch.arm64": "supported",
-                    "operatorframework.io/arch.s390x": "supported",
-                    "operatorframework.io/os.linux": "supported"
-                },
-                "links": [
-                    {
-                        "name": "Source Code",
-                        "url": "https://github.com/kubevirt"
-                    },
-                    {
-                        "name": "OpenShift Virtualization",
-                        "url": "https://www.openshift.com/learn/topics/virtualization/"
-                    },
-                    {
-                        "name": "KubeVirt Project",
-                        "url": "https://kubevirt.io"
-                    }
-                ],
-                "maintainers": [
-                    {
-                        "name": "Red Hat Support",
-                        "email": "support@redhat.com"
-                    }
-                ],
-                "maturity": "alpha",
-                "minKubeVersion": "1.36.0",
-                "provider": {
-                    "name": "Red Hat"
-                }
-            }
-        }
-    ],
-    "relatedImages": [
-        {
-            "name": "quay.io/openshift-virtualization/konflux-builds/sriov-dp-admission-controller@sha256:a7bf77ed00d196f49bcac132752121041f9c0a8ecdf170ffa1f7655983b7f9ec",
-            "image": "quay.io/openshift-virtualization/konflux-builds/sriov-dp-admission-controller@sha256:a7bf77ed00d196f49bcac132752121041f9c0a8ecdf170ffa1f7655983b7f9ec"
-        },
-        {
-            "name": "",
-            "image": "registry.redhat.io/container-native-virtualization/hco-bundle-registry-rhel9@sha256:9b5850345669bb8884990c9077e6e7a083bfc678445ec0ff5b14bb002954ee0d"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/aaq-controller-rhel9@sha256:bfbe4afa4632bb11cb42accf03c52ede4977e497fdca9dde5d7e832f7cf084f6",
-            "image": "registry.redhat.io/container-native-virtualization/aaq-controller-rhel9@sha256:bfbe4afa4632bb11cb42accf03c52ede4977e497fdca9dde5d7e832f7cf084f6"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/aaq-operator-rhel9@sha256:8c9f5e40c180c259b9e289e37b8f0cde2906b6671d603174f563147cd8bfb71d",
-            "image": "registry.redhat.io/container-native-virtualization/aaq-operator-rhel9@sha256:8c9f5e40c180c259b9e289e37b8f0cde2906b6671d603174f563147cd8bfb71d"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/aaq-server-rhel9@sha256:7b43eb8579bee81140f6cad03b6c990619ed128537d05a2cbcccdaeba8effc3d",
-            "image": "registry.redhat.io/container-native-virtualization/aaq-server-rhel9@sha256:7b43eb8579bee81140f6cad03b6c990619ed128537d05a2cbcccdaeba8effc3d"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/bridge-marker-rhel9@sha256:722dc9f0aebfddea94ab725a2bdf286f4668f30a54c712139410825456b369a6",
-            "image": "registry.redhat.io/container-native-virtualization/bridge-marker-rhel9@sha256:722dc9f0aebfddea94ab725a2bdf286f4668f30a54c712139410825456b369a6"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/cluster-network-addons-operator-rhel9@sha256:8534d2078c1c003462a93a4a73bf0705657896ae5e50ef1bade636210808d600",
-            "image": "registry.redhat.io/container-native-virtualization/cluster-network-addons-operator-rhel9@sha256:8534d2078c1c003462a93a4a73bf0705657896ae5e50ef1bade636210808d600"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/cnv-containernetworking-plugins-rhel9@sha256:95920bc0368c1660aa869d8546d6ad68589a89eefc95e6d80c7c2c1457bf5652",
-            "image": "registry.redhat.io/container-native-virtualization/cnv-containernetworking-plugins-rhel9@sha256:95920bc0368c1660aa869d8546d6ad68589a89eefc95e6d80c7c2c1457bf5652"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/cnv-must-gather-rhel9@sha256:7c29865d98f5828d9feb45becb950974fd55520035bf1a95622e75a59a930288",
-            "image": "registry.redhat.io/container-native-virtualization/cnv-must-gather-rhel9@sha256:7c29865d98f5828d9feb45becb950974fd55520035bf1a95622e75a59a930288"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/hostpath-csi-driver-rhel9@sha256:618e0ca612ca867cd3d770d5edc126241bc2a62f4092ca8e4aab948a0cffb710",
-            "image": "registry.redhat.io/container-native-virtualization/hostpath-csi-driver-rhel9@sha256:618e0ca612ca867cd3d770d5edc126241bc2a62f4092ca8e4aab948a0cffb710"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/hostpath-provisioner-operator-rhel9@sha256:377736eec92e7b059e0dcc1f298cdd82368b3ffe708d5346e8ec4ad2be060441",
-            "image": "registry.redhat.io/container-native-virtualization/hostpath-provisioner-operator-rhel9@sha256:377736eec92e7b059e0dcc1f298cdd82368b3ffe708d5346e8ec4ad2be060441"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/hostpath-provisioner-rhel9@sha256:975ecf14dae456313ef915da11a1ba7beedc9a6c9e9e20dfa93df18f63648dce",
-            "image": "registry.redhat.io/container-native-virtualization/hostpath-provisioner-rhel9@sha256:975ecf14dae456313ef915da11a1ba7beedc9a6c9e9e20dfa93df18f63648dce"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/hyperconverged-cluster-operator-rhel9@sha256:b20d9144f68ecd2864f7feaae813fd949c22aeabe6e2b06d909bb6f5388b9b60",
-            "image": "registry.redhat.io/container-native-virtualization/hyperconverged-cluster-operator-rhel9@sha256:b20d9144f68ecd2864f7feaae813fd949c22aeabe6e2b06d909bb6f5388b9b60"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/hyperconverged-cluster-webhook-rhel9@sha256:50777e108cd396131537a55e85b6c69195e5dd800aa09d269a2d48455965c02f",
-            "image": "registry.redhat.io/container-native-virtualization/hyperconverged-cluster-webhook-rhel9@sha256:50777e108cd396131537a55e85b6c69195e5dd800aa09d269a2d48455965c02f"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/iommufd-device-plugin-rhel9@sha256:bbdfb1a456e7fcdbdaf5b41b7a8a1b834fda11dbf9b1d708d93c029e1a9cfd15",
-            "image": "registry.redhat.io/container-native-virtualization/iommufd-device-plugin-rhel9@sha256:bbdfb1a456e7fcdbdaf5b41b7a8a1b834fda11dbf9b1d708d93c029e1a9cfd15"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/kubemacpool-rhel9@sha256:3cb14cccf4f8100e979b815133c5d48bd7bee194899a7168f76d518b6313c50d",
-            "image": "registry.redhat.io/container-native-virtualization/kubemacpool-rhel9@sha256:3cb14cccf4f8100e979b815133c5d48bd7bee194899a7168f76d518b6313c50d"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/kubevirt-aie-webhook-rhel9@sha256:89301143a3c40e3a33d5a306917e02c10e0dc333bc69d432aa0f4abfdffb351c",
-            "image": "registry.redhat.io/container-native-virtualization/kubevirt-aie-webhook-rhel9@sha256:89301143a3c40e3a33d5a306917e02c10e0dc333bc69d432aa0f4abfdffb351c"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/kubevirt-api-lifecycle-automation-rhel9@sha256:ddfd97f6cdc3b86bc5fa5f11e8450799b1536acf29bd2b71902fc94ce73fee73",
-            "image": "registry.redhat.io/container-native-virtualization/kubevirt-api-lifecycle-automation-rhel9@sha256:ddfd97f6cdc3b86bc5fa5f11e8450799b1536acf29bd2b71902fc94ce73fee73"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/kubevirt-apiserver-proxy-rhel9@sha256:bb4b1a481b893a2ca44d65ab7b41d70e720855a1ad5e0ed3b9bae05f59bb9a12",
-            "image": "registry.redhat.io/container-native-virtualization/kubevirt-apiserver-proxy-rhel9@sha256:bb4b1a481b893a2ca44d65ab7b41d70e720855a1ad5e0ed3b9bae05f59bb9a12"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/kubevirt-common-instancetypes-rhel9@sha256:04f437e6c733483c27ec0c45208bdee3027a2b4178acbf3ed468613b8fd88966",
-            "image": "registry.redhat.io/container-native-virtualization/kubevirt-common-instancetypes-rhel9@sha256:04f437e6c733483c27ec0c45208bdee3027a2b4178acbf3ed468613b8fd88966"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/kubevirt-console-plugin-rhel9@sha256:213484bd449d00584388e8b31de1bacb86e7f022fb21b37823484e0358d3df1b",
-            "image": "registry.redhat.io/container-native-virtualization/kubevirt-console-plugin-rhel9@sha256:213484bd449d00584388e8b31de1bacb86e7f022fb21b37823484e0358d3df1b"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/kubevirt-ipam-controller-rhel9@sha256:9e3b73d00faada2a61f3053c0be1f724415abc86dad2ffe4e1543072f98419af",
-            "image": "registry.redhat.io/container-native-virtualization/kubevirt-ipam-controller-rhel9@sha256:9e3b73d00faada2a61f3053c0be1f724415abc86dad2ffe4e1543072f98419af"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/kubevirt-metrics-exporter-rhel9@sha256:5dcf4fe40b20c01431bb7756461ce451a09ada7e11d37927f5af6511830e81c3",
-            "image": "registry.redhat.io/container-native-virtualization/kubevirt-metrics-exporter-rhel9@sha256:5dcf4fe40b20c01431bb7756461ce451a09ada7e11d37927f5af6511830e81c3"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/kubevirt-redfish-rhel9@sha256:b581de34f4fadda1969b01b807e9566ebc9a19be48d425cde0b8da8313791de0",
-            "image": "registry.redhat.io/container-native-virtualization/kubevirt-redfish-rhel9@sha256:b581de34f4fadda1969b01b807e9566ebc9a19be48d425cde0b8da8313791de0"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/kubevirt-ssp-operator-rhel9@sha256:9a6bdffbddfa1c4d1f4a0d3cdb0b949cc2a4337eed659ef6e0d35f911e4930fa",
-            "image": "registry.redhat.io/container-native-virtualization/kubevirt-ssp-operator-rhel9@sha256:9a6bdffbddfa1c4d1f4a0d3cdb0b949cc2a4337eed659ef6e0d35f911e4930fa"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/kubevirt-storage-checkup-rhel9@sha256:11b9cb1d1dd633fc858107e19eaa89fd45c5f31c71e879a0479c105dbf1a4ccf",
-            "image": "registry.redhat.io/container-native-virtualization/kubevirt-storage-checkup-rhel9@sha256:11b9cb1d1dd633fc858107e19eaa89fd45c5f31c71e879a0479c105dbf1a4ccf"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/kubevirt-tekton-tasks-create-datavolume-rhel9@sha256:f3c57443163ce06f0f0df6062d24fa6e3f7ebdaa510ddaec80ed611cc8fbc4c3",
-            "image": "registry.redhat.io/container-native-virtualization/kubevirt-tekton-tasks-create-datavolume-rhel9@sha256:f3c57443163ce06f0f0df6062d24fa6e3f7ebdaa510ddaec80ed611cc8fbc4c3"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/kubevirt-tekton-tasks-disk-virt-customize-rhel9@sha256:d19676b12837b84864ed32d81cd18b57bf1f340828d45019a36faec2c80bdc0d",
-            "image": "registry.redhat.io/container-native-virtualization/kubevirt-tekton-tasks-disk-virt-customize-rhel9@sha256:d19676b12837b84864ed32d81cd18b57bf1f340828d45019a36faec2c80bdc0d"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/kubevirt-template-validator-rhel9@sha256:520795c3c2b63cd3330c06deb5b7498b2847ad247c1826e24efc78c6e01cf251",
-            "image": "registry.redhat.io/container-native-virtualization/kubevirt-template-validator-rhel9@sha256:520795c3c2b63cd3330c06deb5b7498b2847ad247c1826e24efc78c6e01cf251"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/libguestfs-tools-rhel9@sha256:651034989d0e3f7657808cc0af68f33df0cccdaf8b2a3bda309cfd62b4da568e",
-            "image": "registry.redhat.io/container-native-virtualization/libguestfs-tools-rhel9@sha256:651034989d0e3f7657808cc0af68f33df0cccdaf8b2a3bda309cfd62b4da568e"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/multus-dynamic-networks-rhel9@sha256:ddce8c2ff99039e12ab8dc9e97148286b9a2ab9737baf4b4ee2a81525c323207",
-            "image": "registry.redhat.io/container-native-virtualization/multus-dynamic-networks-rhel9@sha256:ddce8c2ff99039e12ab8dc9e97148286b9a2ab9737baf4b4ee2a81525c323207"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/ocp-virt-validation-checkup-rhel9@sha256:4601800e10733a8684c79ed9e4afb7b788a948e00b22db7e9981789fbd112432",
-            "image": "registry.redhat.io/container-native-virtualization/ocp-virt-validation-checkup-rhel9@sha256:4601800e10733a8684c79ed9e4afb7b788a948e00b22db7e9981789fbd112432"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/ovs-cni-plugin-rhel9@sha256:5672220d729b5404f2ed5f6c9f693d0515ac00b10b73fe2f6cd1309ce5c999f6",
-            "image": "registry.redhat.io/container-native-virtualization/ovs-cni-plugin-rhel9@sha256:5672220d729b5404f2ed5f6c9f693d0515ac00b10b73fe2f6cd1309ce5c999f6"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/pr-helper-rhel9@sha256:0d849940d9948064a5e74a6d4028d23a1415eb1fc8649dfaa5b2a10cf639da13",
-            "image": "registry.redhat.io/container-native-virtualization/pr-helper-rhel9@sha256:0d849940d9948064a5e74a6d4028d23a1415eb1fc8649dfaa5b2a10cf639da13"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/redfish-event-listener-rhel9@sha256:8122e321cb266f30b3348285eb9cb281787b0b844e8a3fe27355211e7b45882a",
-            "image": "registry.redhat.io/container-native-virtualization/redfish-event-listener-rhel9@sha256:8122e321cb266f30b3348285eb9cb281787b0b844e8a3fe27355211e7b45882a"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/sidecar-shim-rhel9@sha256:4502a7d107ff94224eeaea3d58823c55aa5d461bfa2e58928d7674c850d634ce",
-            "image": "registry.redhat.io/container-native-virtualization/sidecar-shim-rhel9@sha256:4502a7d107ff94224eeaea3d58823c55aa5d461bfa2e58928d7674c850d634ce"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-api-rhel9@sha256:bdf530381c073844f214dfc38cb41693d1eef964357942101f9bd97cd769788a",
-            "image": "registry.redhat.io/container-native-virtualization/virt-api-rhel9@sha256:bdf530381c073844f214dfc38cb41693d1eef964357942101f9bd97cd769788a"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-artifacts-server-rhel9@sha256:28982a0318cee17ca3f4d3ef370f5c663b667911bd6554c3d102c9b9f38db11d",
-            "image": "registry.redhat.io/container-native-virtualization/virt-artifacts-server-rhel9@sha256:28982a0318cee17ca3f4d3ef370f5c663b667911bd6554c3d102c9b9f38db11d"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-cdi-apiserver-rhel9@sha256:cb3c4e3cfc4cf819a0da03c172322474534bc7d1d8b035bc9a158269d83bfa60",
-            "image": "registry.redhat.io/container-native-virtualization/virt-cdi-apiserver-rhel9@sha256:cb3c4e3cfc4cf819a0da03c172322474534bc7d1d8b035bc9a158269d83bfa60"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-cdi-cloner-rhel9@sha256:fdbbd1982bbbd4b395d7299c1dea13430f423363f737c327a76562925a36e796",
-            "image": "registry.redhat.io/container-native-virtualization/virt-cdi-cloner-rhel9@sha256:fdbbd1982bbbd4b395d7299c1dea13430f423363f737c327a76562925a36e796"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-cdi-controller-rhel9@sha256:89fd120e6000c2ea67f5d8ace977c3fa5bf84c650b036c057d328df84a6f2122",
-            "image": "registry.redhat.io/container-native-virtualization/virt-cdi-controller-rhel9@sha256:89fd120e6000c2ea67f5d8ace977c3fa5bf84c650b036c057d328df84a6f2122"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-cdi-importer-rhel9@sha256:93ebe33006931b99022104b7dccd1e2f6ff574b00b8f20b10f9ab79d46c27f7d",
-            "image": "registry.redhat.io/container-native-virtualization/virt-cdi-importer-rhel9@sha256:93ebe33006931b99022104b7dccd1e2f6ff574b00b8f20b10f9ab79d46c27f7d"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-cdi-operator-rhel9@sha256:6d3cfc431d72332e7f8d91827780b985294b17a9d6d67bef7001a17ddea2a8f1",
-            "image": "registry.redhat.io/container-native-virtualization/virt-cdi-operator-rhel9@sha256:6d3cfc431d72332e7f8d91827780b985294b17a9d6d67bef7001a17ddea2a8f1"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-cdi-uploadproxy-rhel9@sha256:92c371ae9ec8a92446a192cafc0323190eb53a1a5c5aaf1edef76a413af5d1e6",
-            "image": "registry.redhat.io/container-native-virtualization/virt-cdi-uploadproxy-rhel9@sha256:92c371ae9ec8a92446a192cafc0323190eb53a1a5c5aaf1edef76a413af5d1e6"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-cdi-uploadserver-rhel9@sha256:20b405428983254826bcca04ea7a167572be1969be1c5a37a23f5fc577deba8c",
-            "image": "registry.redhat.io/container-native-virtualization/virt-cdi-uploadserver-rhel9@sha256:20b405428983254826bcca04ea7a167572be1969be1c5a37a23f5fc577deba8c"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-controller-rhel9@sha256:d2320cee701cc376c02baeed0a12f30bfbb4e5f409b83941374f658cdaa6048b",
-            "image": "registry.redhat.io/container-native-virtualization/virt-controller-rhel9@sha256:d2320cee701cc376c02baeed0a12f30bfbb4e5f409b83941374f658cdaa6048b"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-exportproxy-rhel9@sha256:b71568ff3285920ff160650821396e7791a4e86a34ab78247570984456858956",
-            "image": "registry.redhat.io/container-native-virtualization/virt-exportproxy-rhel9@sha256:b71568ff3285920ff160650821396e7791a4e86a34ab78247570984456858956"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-exportserver-rhel9@sha256:5efb2a6c7cd31d4849269b2ff326b548004468297f1f9571ef536009d90f5468",
-            "image": "registry.redhat.io/container-native-virtualization/virt-exportserver-rhel9@sha256:5efb2a6c7cd31d4849269b2ff326b548004468297f1f9571ef536009d90f5468"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-handler-rhel9@sha256:f499226d7fb5e922faad1a5a4d506748db2ef10af9d93b682f35621225780832",
-            "image": "registry.redhat.io/container-native-virtualization/virt-handler-rhel9@sha256:f499226d7fb5e922faad1a5a4d506748db2ef10af9d93b682f35621225780832"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-launcher-4-nv-rhel10@sha256:59e7ed16a099d497e7d72d1cfda6e20edecc485e7a5816c02778375666fd03f8",
-            "image": "registry.redhat.io/container-native-virtualization/virt-launcher-4-nv-rhel10@sha256:59e7ed16a099d497e7d72d1cfda6e20edecc485e7a5816c02778375666fd03f8"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-launcher-rhel9@sha256:0549a678ee507977a01e5d017898f99bc9d4780dd5ecd7ca095f9c5875a16ae0",
-            "image": "registry.redhat.io/container-native-virtualization/virt-launcher-rhel9@sha256:0549a678ee507977a01e5d017898f99bc9d4780dd5ecd7ca095f9c5875a16ae0"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-migration-controller-rhel9@sha256:e7ad4125a25440dd7807cdabd7f615e45db7886e066c20d76e4ef7fb9091eb6d",
-            "image": "registry.redhat.io/container-native-virtualization/virt-migration-controller-rhel9@sha256:e7ad4125a25440dd7807cdabd7f615e45db7886e066c20d76e4ef7fb9091eb6d"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-migration-operator-rhel9@sha256:20868fb77114221da9506437508555a946ed021615d12a0dc4bf775f0af6ebf6",
-            "image": "registry.redhat.io/container-native-virtualization/virt-migration-operator-rhel9@sha256:20868fb77114221da9506437508555a946ed021615d12a0dc4bf775f0af6ebf6"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-observability-controller-rhel9@sha256:a6af0cb99f22b52d4db7d961580b37eac51dd6cfe817d1a00e2252018c244dc1",
-            "image": "registry.redhat.io/container-native-virtualization/virt-observability-controller-rhel9@sha256:a6af0cb99f22b52d4db7d961580b37eac51dd6cfe817d1a00e2252018c244dc1"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-operator-rhel9@sha256:d8836f8d84b410c8538219aa66640247cb7f5c0535dfbb23261a42bcc87f8b12",
-            "image": "registry.redhat.io/container-native-virtualization/virt-operator-rhel9@sha256:d8836f8d84b410c8538219aa66640247cb7f5c0535dfbb23261a42bcc87f8b12"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-platform-autopilot-rhel9@sha256:de05a2fc5bf83deb2323585f77aa616995968f83d94a14ca4aab0ba868085fd5",
-            "image": "registry.redhat.io/container-native-virtualization/virt-platform-autopilot-rhel9@sha256:de05a2fc5bf83deb2323585f77aa616995968f83d94a14ca4aab0ba868085fd5"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-synchronization-controller-rhel9@sha256:41cc9147f526c339de11125ec8955e1c9ca856af468ec4bb1181408499d45b3d",
-            "image": "registry.redhat.io/container-native-virtualization/virt-synchronization-controller-rhel9@sha256:41cc9147f526c339de11125ec8955e1c9ca856af468ec4bb1181408499d45b3d"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-template-apiserver-rhel9@sha256:8707ed7804b62b87ea0c7820127d9a2b69a59980205ecefdd849b6f5e297397d",
-            "image": "registry.redhat.io/container-native-virtualization/virt-template-apiserver-rhel9@sha256:8707ed7804b62b87ea0c7820127d9a2b69a59980205ecefdd849b6f5e297397d"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virt-template-controller-rhel9@sha256:9141d451662dfc06e6276ac7b6bf54316b80256b44c68297df996d04f66f689b",
-            "image": "registry.redhat.io/container-native-virtualization/virt-template-controller-rhel9@sha256:9141d451662dfc06e6276ac7b6bf54316b80256b44c68297df996d04f66f689b"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/virtio-win-rhel9@sha256:c9157cd01fde8a8b2d3c9fb623c31c04162d09368ca1bf41704295448a1c1d60",
-            "image": "registry.redhat.io/container-native-virtualization/virtio-win-rhel9@sha256:c9157cd01fde8a8b2d3c9fb623c31c04162d09368ca1bf41704295448a1c1d60"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/vm-console-proxy-rhel9@sha256:7cca19aa3f59d8a8e8144744b25dab43cf2f0f23a9ae13892ca1c2929a0c0cb8",
-            "image": "registry.redhat.io/container-native-virtualization/vm-console-proxy-rhel9@sha256:7cca19aa3f59d8a8e8144744b25dab43cf2f0f23a9ae13892ca1c2929a0c0cb8"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/vm-file-restore-operator-rhel9@sha256:1fbdca6ceada19fa01cac467619e59e8e811452dfcd32a9b3777a28cb870432d",
-            "image": "registry.redhat.io/container-native-virtualization/vm-file-restore-operator-rhel9@sha256:1fbdca6ceada19fa01cac467619e59e8e811452dfcd32a9b3777a28cb870432d"
-        },
-        {
-            "name": "registry.redhat.io/container-native-virtualization/wasp-agent-rhel9@sha256:a8d39220add231fb867f592d5b3877bb95bed323a20e411f3bf0df6c4b988895",
-            "image": "registry.redhat.io/container-native-virtualization/wasp-agent-rhel9@sha256:a8d39220add231fb867f592d5b3877bb95bed323a20e411f3bf0df6c4b988895"
-        },
-        {
-            "name": "registry.redhat.io/migration-toolkit-virtualization/mtv-rhv-populator-rhel8@sha256:dd0d268b6a1f5a48105df78fa3dcbccf3de40c492c5ae7c4c597a58a816dbeca",
-            "image": "registry.redhat.io/migration-toolkit-virtualization/mtv-rhv-populator-rhel8@sha256:dd0d268b6a1f5a48105df78fa3dcbccf3de40c492c5ae7c4c597a58a816dbeca"
-        },
-        {
-            "name": "registry.redhat.io/openshift5/ose-csi-external-provisioner-rhel9@sha256:914257a1ffa21b3663e85ed095e0694fbd034f30ba76b7e6240d4dbccdbf4abe",
-            "image": "registry.redhat.io/openshift5/ose-csi-external-provisioner-rhel9@sha256:914257a1ffa21b3663e85ed095e0694fbd034f30ba76b7e6240d4dbccdbf4abe"
-        },
-        {
-            "name": "registry.redhat.io/openshift5/ose-csi-external-snapshotter-rhel9@sha256:0f21ecdce23bd9bfb0e4b9c9f82f29df4301932b32c214360f0c0f73fca73583",
-            "image": "registry.redhat.io/openshift5/ose-csi-external-snapshotter-rhel9@sha256:0f21ecdce23bd9bfb0e4b9c9f82f29df4301932b32c214360f0c0f73fca73583"
-        },
-        {
-            "name": "registry.redhat.io/openshift5/ose-csi-livenessprobe-rhel9@sha256:39f3b37502f4daeb0396605fe6eac5bede01bbd33823cb4acafd6f2ed626115b",
-            "image": "registry.redhat.io/openshift5/ose-csi-livenessprobe-rhel9@sha256:39f3b37502f4daeb0396605fe6eac5bede01bbd33823cb4acafd6f2ed626115b"
-        },
-        {
-            "name": "registry.redhat.io/openshift5/ose-csi-node-driver-registrar-rhel9@sha256:051cdbb49dc3b4fd386ead672d6243d2a5793776d883a683fab74bfe381346a6",
-            "image": "registry.redhat.io/openshift5/ose-csi-node-driver-registrar-rhel9@sha256:051cdbb49dc3b4fd386ead672d6243d2a5793776d883a683fab74bfe381346a6"
-        },
-        {
-            "name": "registry.redhat.io/openshift5/ose-kube-rbac-proxy-rhel9@sha256:802efdefccadb8de0c6c57fe67480ed52a2d85cb496502ef5671983e2487bda7",
-            "image": "registry.redhat.io/openshift5/ose-kube-rbac-proxy-rhel9@sha256:802efdefccadb8de0c6c57fe67480ed52a2d85cb496502ef5671983e2487bda7"
         }
     ]
 }
