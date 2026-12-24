@@ -40,6 +40,16 @@ spec:
     value: .tekton/images-mirror-set-4-16.yaml
   pipelineRef:
     name: fbc-pipeline
+  taskRunSpecs:
+  - pipelineTaskName: fbc-fips-check-oci-ta
+    stepSpecs:
+    - computeResources:
+        limits:
+          memory: 12Gi
+        requests:
+          cpu: 705m
+          memory: 8Gi
+      name: get-unique-related-images
   taskRunTemplate:
     serviceAccountName: build-pipeline-v416-cnv-fbc
   workspaces:
