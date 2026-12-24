@@ -9,7 +9,8 @@ metadata:
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
     pipelinesascode.tekton.dev/on-cel-expression: event == "pull_request" && target_branch
-      == "production" && "v4.16/***".pathChanged()
+      == "production" && ( "v4.16/***".pathChanged() || ".tekton/v4-16-prod-pull-request.yaml".pathChanged()
+      )
   creationTimestamp: null
   labels:
     appstudio.openshift.io/application: cnv-fbc-v4-16-prod
@@ -36,6 +37,16 @@ spec:
     value: v4.16
   pipelineRef:
     name: fbc-pipeline
+  taskRunSpecs:
+  - pipelineTaskName: fbc-fips-check-oci-ta
+    stepSpecs:
+    - computeResources:
+        limits:
+          memory: 12Gi
+        requests:
+          cpu: 705m
+          memory: 8Gi
+      name: get-unique-related-images
   taskRunTemplate:
     serviceAccountName: build-pipeline-v4-16-prod
   workspaces:
